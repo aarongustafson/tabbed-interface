@@ -206,7 +206,16 @@
 							"description": "Keyboard focus outline; uses browser-native focus unless overridden."
 						},
 						{ "name": "--tabbed-interface-tabpanel-padding" },
-						{ "name": "--tabbed-interface-tabpanel-background" },
+						{
+							"name": "--tabbed-interface-tabpanel-background",
+							"default": "Canvas",
+							"description": "Panel background in tab presentation, independent of the selected tab background. Linear and print panels remain transparent."
+						},
+						{
+							"name": "--tabbed-interface-tabpanel-color",
+							"default": "CanvasText",
+							"description": "Panel foreground in tab presentation. Use currentColor with transparent panels to retain the host foreground. Linear and print panels always inherit."
+						},
 						{ "name": "--tabbed-interface-tabpanel-border" }
 					],
 					"superclass": {
