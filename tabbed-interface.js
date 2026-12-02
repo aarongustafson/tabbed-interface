@@ -33,6 +33,7 @@ const PRESENTATIONS = ['auto', 'tabs', 'linear'];
  * @cssprop --tabbed-interface-tab-focus-outline - Keyboard focus outline (default: revert, browser-native)
  * @cssprop --tabbed-interface-tabpanel-padding - Padding for tab panels
  * @cssprop --tabbed-interface-tabpanel-background - Background color for tab panels (default: Canvas)
+ * @cssprop --tabbed-interface-tabpanel-color - Foreground color for tab panels (default: CanvasText)
  * @cssprop --tabbed-interface-tabpanel-border - Border for tab panels
  *
  * @fires tabbed-interface:change - Fired when the active tab changes, with detail { tabId, tabpanelId, tabIndex }
@@ -460,7 +461,7 @@ export class TabbedInterfaceElement extends HTMLElement {
 					padding: var(--tabbed-interface-tabpanel-padding, 1em);
 					background: var(--tabbed-interface-tabpanel-background, Canvas);
 					border: var(--tabbed-interface-tabpanel-border, 1px solid ButtonBorder);
-					color: inherit;
+					color: var(--tabbed-interface-tabpanel-color, CanvasText);
 				}
 
 				[data-panel][hidden] {
@@ -497,6 +498,7 @@ export class TabbedInterfaceElement extends HTMLElement {
 					padding: 0;
 					background: transparent;
 					border: 0;
+					color: inherit;
 				}
 
 				#measurement {
@@ -521,6 +523,7 @@ export class TabbedInterfaceElement extends HTMLElement {
 						padding: 0;
 						background: transparent;
 						border: 0;
+						color: inherit;
 					}
 
 					#measurement {

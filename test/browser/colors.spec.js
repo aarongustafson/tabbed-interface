@@ -169,11 +169,15 @@ for (const scheme of ['light', 'dark']) {
 	}) => {
 		await page.emulateMedia({ colorScheme: scheme });
 		const host = await fixture(page);
-		await host.evaluate((element) => {
+		await host.evaluate((element, colorScheme) => {
 			element.presentation = 'tabs';
-			element.parentElement.style.backgroundColor = 'rgb(90, 120, 150)';
-			element.parentElement.style.color = 'CanvasText';
-		});
+			element.parentElement.style.backgroundColor =
+				colorScheme === 'light'
+					? 'rgb(20, 20, 20)'
+					: 'rgb(240, 240, 240)';
+			element.parentElement.style.color =
+				colorScheme === 'light' ? 'white' : 'black';
+		}, scheme);
 		const canvas = await host.evaluate((element) => {
 			const probe = document.createElement('div');
 			probe.style.backgroundColor = 'Canvas';
@@ -196,6 +200,87 @@ for (const scheme of ['light', 'dark']) {
 			expect(
 				(await measurements(host.getByRole('tabpanel'))).text,
 			).toBeGreaterThanOrEqual(4.5);
+			expect(
+				(await measurements(host.locator('p:visible'))).text,
+			).toBeGreaterThanOrEqual(4.5);
+		}
+	});
+
+	test(`${scheme}: panel foreground overrides and transparent, linear, and print inheritance`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme: scheme });
+		const host = await fixture(page);
+		await host.evaluate((element) => {
+			element.presentation = 'tabs';
+			element.parentElement.style.backgroundColor = 'rgb(20, 20, 20)';
+			element.parentElement.style.color = 'rgb(240, 240, 240)';
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-background',
+				'rgb(20, 20, 20)',
+			);
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-color',
+				'rgb(230, 240, 250)',
+			);
+		});
+		const panel = host.getByRole('tabpanel');
+		await expect(panel).toHaveCSS('color', 'rgb(230, 240, 250)');
+		await expect(host.locator('p:visible')).toHaveCSS(
+			'color',
+			'rgb(230, 240, 250)',
+		);
+		const partStyle = await page.addStyleTag({
+			content:
+				'tabbed-interface::part(tabpanel) { color: rgb(250, 240, 230); }',
+		});
+		await expect(panel).toHaveCSS('color', 'rgb(250, 240, 230)');
+		await partStyle.evaluate((element) => element.remove());
+		await host.evaluate((element) => {
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-background',
+				'transparent',
+			);
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-color',
+				'currentColor',
+			);
+		});
+		await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+		await expect(panel).toHaveCSS('color', 'rgb(240, 240, 240)');
+		expect(
+			(await measurements(host.locator('p:visible'))).text,
+		).toBeGreaterThanOrEqual(4.5);
+		await host.evaluate((element) => {
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-color',
+				'red',
+			);
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-background',
+				'blue',
+			);
+			element.presentation = 'linear';
+		});
+		await expect(host).toHaveAttribute('data-layout', 'linear');
+		for (const linearPanel of await host.locator('[data-panel]').all()) {
+			await expect(linearPanel).toHaveCSS(
+				'background-color',
+				'rgba(0, 0, 0, 0)',
+			);
+			await expect(linearPanel).toHaveCSS('color', 'rgb(240, 240, 240)');
+		}
+		await host.evaluate((element) => {
+			element.presentation = 'tabs';
+		});
+		await expect(host).toHaveAttribute('data-layout', 'tabs');
+		await page.emulateMedia({ media: 'print' });
+		for (const printPanel of await host.locator('[data-panel]').all()) {
+			await expect(printPanel).toHaveCSS(
+				'background-color',
+				'rgba(0, 0, 0, 0)',
+			);
+			await expect(printPanel).toHaveCSS('color', 'rgb(240, 240, 240)');
 		}
 	});
 
@@ -492,6 +577,9 @@ test('forced colors retain automatic adjustment, separate selection and keyboard
 		'forced-color-adjust',
 		'auto',
 	);
+	expect(
+		(await measurements(host.locator('p:visible'))).text,
+	).toBeGreaterThanOrEqual(4.5);
 	await tabs.first().focus();
 	await page.keyboard.press('ArrowRight');
 	await expect(tabs.nth(1)).toBeFocused();
