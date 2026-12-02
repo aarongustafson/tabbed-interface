@@ -164,6 +164,120 @@ test('hover uses a complete control pair instead of inheriting the host foregrou
 });
 
 for (const scheme of ['light', 'dark']) {
+	test(`${scheme}: default panels match selected tabs on a contrasting parent surface`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme: scheme });
+		const host = await fixture(page);
+		await host.evaluate((element) => {
+			element.presentation = 'tabs';
+			element.parentElement.style.backgroundColor = 'rgb(90, 120, 150)';
+			element.parentElement.style.color = 'CanvasText';
+		});
+		const canvas = await host.evaluate((element) => {
+			const probe = document.createElement('div');
+			probe.style.backgroundColor = 'Canvas';
+			element.parentElement.append(probe);
+			const color = getComputedStyle(probe).backgroundColor;
+			probe.remove();
+			return color;
+		});
+		await expect(page.locator('body')).not.toHaveCSS(
+			'background-color',
+			canvas,
+		);
+		for (const tab of await host.getByRole('tab').all()) {
+			await tab.click();
+			await expect(tab).toHaveCSS('background-color', canvas);
+			await expect(host.getByRole('tabpanel')).toHaveCSS(
+				'background-color',
+				canvas,
+			);
+			expect(
+				(await measurements(host.getByRole('tabpanel'))).text,
+			).toBeGreaterThanOrEqual(4.5);
+		}
+	});
+
+	test(`${scheme}: background hooks stay independent and linear panels stay transparent`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme: scheme });
+		const host = await fixture(page);
+		const selected = host.getByRole('tab', { selected: true });
+		const panel = host.getByRole('tabpanel');
+		const canvas = await selected.evaluate(
+			(element) => getComputedStyle(element).backgroundColor,
+		);
+		await host.evaluate((element) => {
+			element.presentation = 'tabs';
+			element.parentElement.style.backgroundColor = 'rgb(90, 120, 150)';
+			element.style.setProperty(
+				'--tabbed-interface-tab-active-background',
+				'rgb(12, 34, 56)',
+			);
+		});
+		await expect(selected).toHaveCSS('background-color', 'rgb(12, 34, 56)');
+		await expect(panel).toHaveCSS('background-color', canvas);
+		await host.evaluate((element) => {
+			element.style.removeProperty(
+				'--tabbed-interface-tab-active-background',
+			);
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-background',
+				'rgb(65, 43, 21)',
+			);
+		});
+		await expect(selected).toHaveCSS('background-color', canvas);
+		await expect(panel).toHaveCSS('background-color', 'rgb(65, 43, 21)');
+		await host.evaluate((element) => {
+			element.style.setProperty(
+				'--tabbed-interface-tab-active-background',
+				'rgb(12, 34, 56)',
+			);
+		});
+		await expect(selected).toHaveCSS('background-color', 'rgb(12, 34, 56)');
+		await expect(panel).toHaveCSS('background-color', 'rgb(65, 43, 21)');
+		await host.evaluate((element) => {
+			element.style.setProperty(
+				'--tabbed-interface-tabpanel-background',
+				'transparent',
+			);
+		});
+		await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+		for (const background of [null, 'rgb(65, 43, 21)']) {
+			await host.evaluate((element, value) => {
+				if (value)
+					element.style.setProperty(
+						'--tabbed-interface-tabpanel-background',
+						value,
+					);
+				else
+					element.style.removeProperty(
+						'--tabbed-interface-tabpanel-background',
+					);
+				element.presentation = 'linear';
+			}, background);
+			await expect(host).toHaveAttribute('data-layout', 'linear');
+			for (const linearPanel of await host
+				.locator('[data-panel]')
+				.all()) {
+				await expect(linearPanel).toBeVisible();
+				await expect(linearPanel).toHaveCSS(
+					'background-color',
+					'rgba(0, 0, 0, 0)',
+				);
+			}
+			await host.evaluate((element) => {
+				element.presentation = 'tabs';
+			});
+			await expect(panel).toHaveCSS(
+				'background-color',
+				background || canvas,
+			);
+		}
+	});
+
 	test(`${scheme}: live tab variants and page controls retain unclipped native focus`, async ({
 		page,
 		browserName,
@@ -363,7 +477,21 @@ test('forced colors retain automatic adjustment, separate selection and keyboard
 	);
 	await page.emulateMedia({ forcedColors: 'active' });
 	const host = await fixture(page, 'tablist-after');
+	await host.evaluate((element) => {
+		element.parentElement.style.backgroundColor = 'rgb(90, 120, 150)';
+	});
 	const tabs = host.getByRole('tab');
+	const background = await tabs
+		.first()
+		.evaluate((element) => getComputedStyle(element).backgroundColor);
+	await expect(host.getByRole('tabpanel')).toHaveCSS(
+		'background-color',
+		background,
+	);
+	await expect(host.getByRole('tabpanel')).toHaveCSS(
+		'forced-color-adjust',
+		'auto',
+	);
 	await tabs.first().focus();
 	await page.keyboard.press('ArrowRight');
 	await expect(tabs.nth(1)).toBeFocused();
@@ -375,6 +503,10 @@ test('forced colors retain automatic adjustment, separate selection and keyboard
 	await page.keyboard.press('Space');
 	await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
 	await expect(tabs.nth(1)).toHaveCSS('text-decoration-line', 'underline');
+	await expect(host.getByRole('tabpanel')).toHaveCSS(
+		'background-color',
+		background,
+	);
 });
 
 test('measurements cross shadow/slot boundaries and ignore unpainted borders', async ({
