@@ -334,8 +334,10 @@ focus an unselected tab without changing selection or, in forced colors,
 moving the selected underline.
 
 Pair every custom background with a readable foreground, including hover/focus
-and selected states. Panels are transparent and inherit their host foreground
-by default; if you paint a panel, set its foreground with `::part(tabpanel)`.
+and selected states. In tab presentation, panels default to `Canvas`, matching
+the selected tab, and inherit their host foreground. The two background hooks
+remain independent for intentional differences; set the panel foreground with
+`::part(tabpanel)` when needed. Linear and print panels remain transparent.
 Keep automatic forced-color adjustment enabled, and check your actual
 surfaces, keyboard focus, and reading order. System-color pairs and automated
 checks do not guarantee contrast for every browser or user palette.
@@ -375,7 +377,7 @@ CSS custom properties offer convenient theme-level control without replacing par
 | `--tabbed-interface-tab-hover-color`       | Hover/focus text color (`CanvasText`)                                 |
 | `--tabbed-interface-tab-focus-outline`     | Keyboard focus outline (browser-native via `revert`)                  |
 | `--tabbed-interface-tabpanel-padding`      | Panel padding                                                         |
-| `--tabbed-interface-tabpanel-background`   | Panel background                                                      |
+| `--tabbed-interface-tabpanel-background`   | Panel background (`Canvas` in tab presentation)                       |
 | `--tabbed-interface-tabpanel-border`       | Panel border                                                          |
 
 ## Keyboard navigation
