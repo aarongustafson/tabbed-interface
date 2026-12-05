@@ -18,6 +18,7 @@ export default defineConfig({
 		},
 	],
 	use: {
+		trace: 'retain-on-failure',
 		baseURL: 'http://127.0.0.1:4173',
 		headless: true,
 	},
