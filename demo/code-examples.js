@@ -160,73 +160,74 @@ async function enhanceTabs(controls, tabsStatus) {
 	}
 	const examples = [...document.querySelectorAll('.code-demo-pair')].map(
 		(pair) => {
-			const code = pair.querySelector(':scope > micro-lighter');
-			const live = pair.querySelector(':scope > .demo');
-			const heading = pair.parentElement.querySelector(
-				':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6',
+			const tabs = pair.querySelector(
+				':scope > tabbed-interface[data-demo-tabs]',
 			);
-			if (!code || !live || !heading) {
+			const code = tabs?.querySelector(':scope > micro-lighter');
+			const live = tabs?.querySelector(':scope > .demo');
+			const codeHeading = tabs?.querySelector(
+				':scope > [data-demo-tab="code"]',
+			);
+			const liveHeading = tabs?.querySelector(
+				':scope > [data-demo-tab="live"]',
+			);
+			let heading = pair.previousElementSibling;
+			while (heading && !/^H[1-6]$/.test(heading.tagName)) {
+				heading = heading.previousElementSibling;
+			}
+			if (!code || !live || !heading || !codeHeading || !liveHeading) {
 				throw new Error(
-					'Demo tabs require a heading and a code/live pair.',
+					'Demo tabs require a permanent host, authored headings, and a code/live pair.',
 				);
 			}
-			return { pair, code, live, heading, tabs: null, activeIndex: 0 };
+			codeHeading.textContent = labels.code;
+			liveHeading.textContent = labels.live;
+			tabs.setAttribute('role', 'group');
+			tabs.setAttribute('aria-label', heading.textContent.trim());
+			tabs.addEventListener('tabbed-interface:change', (event) => {
+				if (event.target === tabs) {
+					tabs.dataset.demoTabsPanel =
+						event.detail.tabIndex === 0 ? 'code' : 'live';
+				}
+			});
+			return { code, live, tabs, initialPanel: null };
 		},
 	);
-	await import('https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.0.4/define.js');
+	const initialInteractions = new AbortController();
+	for (const example of examples) {
+		for (const [index, column] of [example.code, example.live].entries()) {
+			for (const type of ['click', 'input', 'change']) {
+				column.addEventListener(
+					type,
+					() => {
+						example.initialPanel = index;
+					},
+					{ capture: true, signal: initialInteractions.signal },
+				);
+			}
+		}
+	}
+	try {
+		await import('https://cdn.jsdelivr.net/npm/@aarongustafson/tabbed-interface@3.2.0/define.js');
+	} finally {
+		initialInteractions.abort();
+	}
+	// Focus cannot identify an early interaction whose control was removed.
+	// Seed only the opening selection; native tabs own all later transitions.
+	for (const { tabs, initialPanel } of examples) {
+		if (initialPanel !== null) {
+			tabs.setAttribute('default-tab', String(initialPanel));
+		}
+	}
 
 	function setEnabled(value) {
-		const focusHost = document.activeElement;
-		let focused = focusHost;
-		while (focused?.shadowRoot?.activeElement) {
-			focused = focused.shadowRoot.activeElement;
-		}
-		let restoreFocus = false;
-		for (const example of examples) {
-			const { pair, code, live, heading } = example;
-			if (live.contains(focusHost) || code.contains(focusHost)) {
-				restoreFocus = true;
-				if (value)
-					example.activeIndex = live.contains(focusHost) ? 1 : 0;
-			}
-			if (value) {
-				const tabs = document.createElement('tabbed-interface');
-				tabs.setAttribute('default-tab', String(example.activeIndex));
-				tabs.dataset.demoTabsPanel =
-					example.activeIndex === 0 ? 'code' : 'live';
-				tabs.addEventListener('tabbed-interface:change', (event) => {
-					if (event.target === tabs) {
-						tabs.dataset.demoTabsPanel =
-							event.detail.tabIndex === 0 ? 'code' : 'live';
-					}
-				});
-				tabs.setAttribute('role', 'group');
-				tabs.setAttribute('aria-label', heading.textContent.trim());
-				const level = Math.min(6, Number(heading.tagName.slice(1)) + 1);
-				const codeHeading = document.createElement(`h${level}`);
-				codeHeading.textContent = labels.code;
-				const liveHeading = document.createElement(`h${level}`);
-				liveHeading.textContent = labels.live;
-				tabs.append(codeHeading, code, liveHeading, live);
-				pair.replaceChildren(tabs);
-				pair.dataset.demoTabsActive = '';
-				example.tabs = tabs;
-			} else if (example.tabs) {
-				example.activeIndex = example.tabs.activeIndex;
-				pair.replaceChildren(code, live);
-				delete pair.dataset.demoTabsActive;
-				example.tabs = null;
-			}
+		for (const { tabs } of examples) {
+			tabs.presentation = value ? 'tabs' : 'linear';
 		}
 		enabled = value;
 		button.setAttribute('aria-pressed', String(value));
 		state.textContent = value ? labels.on : labels.off;
 		controls.hidden = false;
-		if (restoreFocus) {
-			(focused.isConnected ? focused : button).focus({
-				preventScroll: true,
-			});
-		}
 	}
 	setEnabled(enabled);
 	button.addEventListener('click', () => {

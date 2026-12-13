@@ -28,6 +28,11 @@ override a component's own layers, changing its layout or reducing control
 targets. Fix a shared cascade conflict in the starter, not with local pixel
 overrides or weaker tests.
 
+Native `button` elements share these defaults, including action buttons with
+`type="button"` and buttons with no explicit type. Keep their base, hover, and
+contrast-mode styles aligned; component-specific button styles still take
+precedence over the shared layer.
+
 Inline code is reading content, not a button. Its default colors use `Canvas`
 and `CanvasText`; some platforms' dark `ButtonFace`/`ButtonText` pairing is not
 readable enough for prose. Keep native controls separate from this treatment.
@@ -100,6 +105,8 @@ Use `h2` for the page’s main sections and `h3` for examples within a section.
 The shell gives `h2` sections a rule and larger spacing; nested `.demo-section`
 examples keep lighter spacing without another rule. Keep each main section’s
 `h2` as its direct child. Do not change heading levels just to get a visual style.
+Place each code/live pair after its example heading in the same container.
+The loader uses the nearest preceding heading to name that example’s tab group.
 
 The shared no-JavaScript check looks for useful fallback across the live
 examples, not just the first one. Do not add filler text or rearrange examples
@@ -143,8 +150,26 @@ Code comes first and starts selected. The header toggle returns every pair to
 the authored layout: code on the left and live content on the right, stacked on
 narrow screens. Switching presentations preserves the existing code and live
 nodes, entered values, and each example’s selected tab.
+Each opted-in pair authors a permanent
+`<tabbed-interface data-demo-tabs presentation="linear">` around its existing
+code and live columns. Switching changes its presentation, not its children.
+Do not create/remove hosts or reparent live content, including during initial
+module loading: reconnection can reset a nested component’s state.
 If someone starts using a live example before the tabs module arrives, keep that
-panel selected and preserve focus rather than hiding their work.
+panel selected and preserve focus rather than hiding their work. Remember
+interaction even if its control disappears, such as a removed reveal button.
+Stop tracking those initial interactions once loading succeeds or fails.
+The loader uses that short-lived interaction record to seed `default-tab` once
+after the module arrives, even if the saved preference is Off. Normal toggles
+only change `presentation`; the pinned component retains selection, keeps the
+focused section visible, and manages focus when tab controls disappear or return.
+They don’t rewrite an authored `default-tab`.
+
+The shell styles the component’s native `data-layout` output, including print,
+rather than keeping a separate presentation flag. A scoped
+`data-demo-tabs-panel` value tracks Code versus Live through the component’s
+change event only to match the selected tab’s colors to its panel. It doesn’t
+control selection or visibility.
 
 The toggle saves `web-component-demo-tabs` as `on` or `off` in `localStorage`.
 The preference applies to participating demos on the same origin, including
@@ -155,7 +180,9 @@ shows the authored limitation message.
 Tabs load independently of syntax highlighting and component registration.
 Without JavaScript or the optional tabs module, both columns remain available
 and the unused toggle stays hidden. Print shows both panels. Live panels are
-vertically centered, have a 16rem minimum height, and grow for taller content.
+vertically centered by default, have a 16rem minimum height, and grow for taller
+content. Keep the centering defaults at zero specificity so local classes can
+retain authored layouts, such as a comparison grid, with tabs On or Off.
 
 Style the shell’s generated controls directly through `::part()`. Don’t set
 public `--tabbed-interface-*` properties on the shell host: they inherit into
@@ -169,8 +196,16 @@ labels/messages alongside the page, and load `code-examples.js` as usual. No
 query parameter or separate tabs script/stylesheet is needed. Remove any older
 local tabs prototype when migrating that page; don’t initialize both.
 
+Copy the permanent host structure from the starter examples too. Its two hidden
+headings carry `data-demo-tab="code"` and `data-demo-tab="live"`; the loader
+applies the header’s authored code/live labels to them. Use a heading level
+below the example’s title. Keep `presentation="linear"` in the HTML so a slow
+or unavailable module leaves both columns accessible. The shell uses the
+public presentation part and CSS subgrid to retain the pair’s authored columns,
+including intentionally stacked examples, without moving content.
+
 Declare `@aarongustafson/tabbed-interface` at the loader’s pinned version,
-currently `3.0.4`, as a development dependency. Shared browser fixtures serve
+currently `3.2.0`, as a development dependency. Shared browser fixtures serve
 that installed distribution instead of relying on the CDN. Their tabs tests
 run for adopters that declare this dependency; other demos retain the existing
 shared layout/highlighting checks without being forced to adopt the controls.
