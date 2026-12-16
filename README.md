@@ -471,6 +471,13 @@ for browser tests.
 | `npm run lint`         | Check shared demo integrity, code, and formatting |
 | `npm run format`       | Format code and documentation                     |
 
+Edit the [authored examples](./examples/) rather than the generated demo pages.
+Run `npm run examples:build` after changes; `npm run examples:check` checks
+freshness without writing files. `npm run pages:build` stages only the declared
+public site under `_site/`. See the [authoring guide](./examples/README.md)
+for source excerpts, behavior cleanup, and the published example catalog.
+These demos keep code and live content together without outer Code/Live tabs.
+
 ## Credits
 
 Based on the [jQuery TabInterface plugin](https://github.com/easy-designs/jquery.TabInterface.js) by Aaron Gustafson, which is itself a port of his original [TabInterface](https://github.com/easy-designs/TabInterface.js).

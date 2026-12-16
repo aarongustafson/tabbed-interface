@@ -1,17 +1,13 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>tabbed-interface via unpkg</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
-	<body
-		data-demo-page="full"
-		data-demo-variant="cdn"
-		data-syntax-theme="github"
-	>
+	<body data-demo-page="full" data-syntax-theme="github">
 		<a class="skip-link" href="#main">Skip to examples</a>
 		<header>
 			<p class="eyebrow">Web component / unpkg</p>
@@ -19,10 +15,6 @@
 			<p class="lede">
 				This page loads the guarded definition helper from
 				<code>unpkg</code> and registers the element when supported.
-			</p>
-			<p>
-				See the <a href="../README.md">README</a> for installation and
-				API documentation.
 			</p>
 			<nav aria-label="Component resources">
 				<a
@@ -32,16 +24,18 @@
 				<a href="https://github.com/aarongustafson/tabbed-interface"
 					>View on GitHub</a
 				>
+
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 			</nav>
 		</header>
+
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
@@ -63,6 +57,7 @@
 					<code>@latest</code>; pin a release in your application when
 					you need a repeatable import.
 				</p>
+
 				<div class="code-demo-pair">
 					<micro-lighter
 						class="code-panel"
@@ -71,8 +66,9 @@
 						data-label="HTML"
 					>
 						<pre
-							aria-label="Guarded registration code 1"
 							tabindex="0"
+							aria-label="Guarded registration code 1"
+							data-language="html"
 						><code><mark>&lt;tabbed-interface&gt;</mark>
   &lt;h2&gt;Opening hours&lt;/h2&gt;
   &lt;p&gt;Tuesday through Sunday, 10am to 5pm.&lt;/p&gt;
@@ -82,12 +78,13 @@
   &lt;p&gt;Ask at the front desk for help planning your visit.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark>
 
-&lt;script type="module"&gt;
-  <mark>import { defineTabbedInterface } from
-    'https://unpkg.com/@aarongustafson/tabbed-interface@latest/define.js?module';</mark>
-  <mark>defineTabbedInterface();</mark>
-&lt;/script&gt;</code></pre>
+<mark>&lt;script type=&quot;module&quot;&gt;
+  import { defineTabbedInterface } from 'https://unpkg.com/@aarongustafson/tabbed-interface@latest/define.js?module';
+
+  defineTabbedInterface();
+&lt;/script&gt;</mark></code></pre>
 					</micro-lighter>
+
 					<div class="demo" data-demo-label="Live example">
 						<tabbed-interface>
 							<h2>Opening hours</h2>
@@ -104,6 +101,7 @@
 				</div>
 			</section>
 		</main>
+
 		<footer>
 			<p>
 				Made with ❤️ by
@@ -120,6 +118,7 @@
 
 			defineTabbedInterface();
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

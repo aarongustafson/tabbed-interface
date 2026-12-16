@@ -1,0 +1,10 @@
+{
+	"id": "basic-use",
+	"title": "Turn related sections into tabs",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Related sections HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

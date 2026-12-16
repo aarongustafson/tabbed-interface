@@ -1,0 +1,16 @@
+{
+	"id": "short-labels",
+	"title": "Use shorter tab labels",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Short tab labels HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"highlight": ["L2", "L4", "L6"]
+		}
+	]
+}

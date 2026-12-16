@@ -1,0 +1,20 @@
+{
+	"id": "selection-events",
+	"title": "Read the selected tab from an event",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Selection event JavaScript", "live": "Live example" },
+	"live": {
+		"html": "example.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"highlight": ["L7", "L10", "L12"]
+		}
+	]
+}

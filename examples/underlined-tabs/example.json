@@ -1,0 +1,13 @@
+{
+	"id": "underlined-tabs",
+	"title": "Underline the selected tab",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Underlined tabs CSS", "live": "Live example" },
+	"live": { "html": "example.html", "styles": ["styles.css"] },
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "styles.css", "language": "css" }
+	]
+}

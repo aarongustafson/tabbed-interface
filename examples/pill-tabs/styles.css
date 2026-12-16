@@ -1,0 +1,32 @@
+tabbed-interface.pills::part(tablist) {
+	gap: 8px;
+	margin: 0 0 1em 0;
+}
+
+tabbed-interface.pills::part(tab) {
+	background-color: Canvas;
+	background-color: color-mix(in srgb, CanvasText 8%, Canvas);
+	color: CanvasText;
+	border: 1px solid CanvasText;
+	border-radius: 999px;
+	padding: 0.5em 1.5em;
+}
+
+tabbed-interface.pills::part(tab):hover {
+	background-color: Canvas;
+	background-color: color-mix(in srgb, CanvasText 16%, Canvas);
+	color: CanvasText;
+}
+
+tabbed-interface.pills::part(selected),
+tabbed-interface.pills::part(selected):hover {
+	background-color: CanvasText;
+	color: Canvas;
+	border-color: CanvasText;
+}
+
+tabbed-interface.pills::part(tabpanel) {
+	background-color: Canvas;
+	color: CanvasText;
+	border: none;
+}

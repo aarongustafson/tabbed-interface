@@ -25,6 +25,7 @@
 				<a href="https://github.com/aarongustafson/tabbed-interface"
 					>View on GitHub</a
 				>
+
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
@@ -35,7 +36,7 @@
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
@@ -59,6 +60,7 @@
 					also moves focus to its first matching focusable element;
 					otherwise focus stays on the tab.
 				</p>
+
 				<div class="code-demo-pair">
 					<micro-lighter
 						class="code-panel"
@@ -67,19 +69,19 @@
 						data-label="HTML"
 					>
 						<pre
-							aria-label="Related sections HTML"
 							tabindex="0"
+							aria-label="Related sections HTML"
+							data-language="html"
 						><code><mark>&lt;tabbed-interface&gt;</mark>
   &lt;h3&gt;Opening hours&lt;/h3&gt;
   &lt;p&gt;Tuesday through Sunday, 10am to 5pm.&lt;/p&gt;
-
   &lt;h3&gt;Getting here&lt;/h3&gt;
   &lt;p&gt;The museum is across from Central Station.&lt;/p&gt;
-
   &lt;h3&gt;Contact&lt;/h3&gt;
   &lt;p&gt;Ask at the front desk for help planning your visit.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 					</micro-lighter>
+
 					<div class="demo" data-demo-label="Live example">
 						<tabbed-interface>
 							<h3>Opening hours</h3>
@@ -95,10 +97,9 @@
 					</div>
 				</div>
 			</section>
-
 			<section id="selection-and-labels">
 				<h2>Choose the opening section and tab labels</h2>
-				<div class="demo-section" id="initial-selection">
+				<section class="demo-section" id="initial-selection">
 					<h3>Start on another section</h3>
 					<p>
 						Set <code>default-tab="1"</code> to select the second
@@ -107,6 +108,7 @@
 						first section. A matching URL fragment takes precedence
 						when the component initializes.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -115,9 +117,10 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Initial selection HTML"
 								tabindex="0"
-							><code><mark>&lt;tabbed-interface default-tab="1"&gt;</mark>
+								aria-label="Initial selection HTML"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface default-tab=&quot;1&quot;&gt;</mark>
   &lt;h3&gt;By train&lt;/h3&gt;
   &lt;p&gt;Leave the station through the north exit.&lt;/p&gt;
   &lt;h3&gt;By bus&lt;/h3&gt;
@@ -126,6 +129,7 @@
   &lt;p&gt;Cycle racks are beside the entrance.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
 							<tabbed-interface default-tab="1">
 								<h3>By train</h3>
@@ -137,9 +141,8 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="short-labels">
+				</section>
+				<section class="demo-section" id="short-labels">
 					<h3>Use shorter tab labels</h3>
 					<p>
 						Set <code>data-tab-short-name</code> on a heading to
@@ -159,6 +162,7 @@
 						>
 						for heading visibility behavior.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -167,19 +171,21 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Short tab labels HTML"
 								tabindex="0"
-							><code><mark>&lt;tabbed-interface show-headers&gt;</mark>
-  &lt;h3 <mark>data-tab-short-name="Hours"</mark>&gt;Hours and admission prices&lt;/h3&gt;
+								aria-label="Short tab labels HTML"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface show-headers=&quot;&quot;&gt;</mark>
+<mark>  &lt;h3 data-tab-short-name=&quot;Hours&quot;&gt;Hours and admission prices&lt;/h3&gt;</mark>
   &lt;p&gt;Admission is free on the first Sunday of each month.&lt;/p&gt;
-  &lt;h3 <mark>data-tab-short-name="Travel"</mark>&gt;Travel to the museum&lt;/h3&gt;
+<mark>  &lt;h3 data-tab-short-name=&quot;Travel&quot;&gt;Travel to the museum&lt;/h3&gt;</mark>
   &lt;p&gt;The station and bus stops are a short walk away.&lt;/p&gt;
-  &lt;h3 <mark>data-tab-short-name="Access"</mark>&gt;Access during your visit&lt;/h3&gt;
+<mark>  &lt;h3 data-tab-short-name=&quot;Access&quot;&gt;Access during your visit&lt;/h3&gt;</mark>
   &lt;p&gt;A step-free entrance is on the east side.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
-							<tabbed-interface show-headers>
+							<tabbed-interface show-headers="">
 								<h3 data-tab-short-name="Hours">
 									Hours and admission prices
 								</h3>
@@ -201,9 +207,8 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="visible-headings">
+				</section>
+				<section class="demo-section" id="visible-headings">
 					<h3>Show headings inside panels</h3>
 					<p>
 						Add <code>show-headers</code> to keep ordinary headings
@@ -212,6 +217,7 @@
 						read them. Linear layout and printing show every
 						heading.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -220,17 +226,19 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Visible headings HTML"
 								tabindex="0"
-							><code><mark>&lt;tabbed-interface show-headers&gt;</mark>
+								aria-label="Visible headings HTML"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface show-headers=&quot;&quot;&gt;</mark>
   &lt;h3&gt;Current exhibition&lt;/h3&gt;
   &lt;p&gt;Explore photographs from the city archives.&lt;/p&gt;
   &lt;h3&gt;Permanent collection&lt;/h3&gt;
   &lt;p&gt;Discover objects from everyday life in the city.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
-							<tabbed-interface show-headers>
+							<tabbed-interface show-headers="">
 								<h3>Current exhibition</h3>
 								<p>
 									Explore photographs from the city archives.
@@ -243,9 +251,8 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="link-to-sections">
+				</section>
+				<section class="demo-section" id="link-to-sections">
 					<h3>Link to a section</h3>
 					<p>
 						Give each heading a unique ID and link to it with a URL
@@ -255,6 +262,7 @@
 						Links to example blocks, such as
 						<code>#link-to-sections</code>, don’t change selection.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -263,22 +271,24 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Section links HTML"
 								tabindex="0"
+								aria-label="Section links HTML"
+								data-language="html"
 							><code>&lt;p&gt;
-  &lt;a <mark>href="#hash-start"</mark>&gt;Jump to Start&lt;/a&gt; |
-  &lt;a <mark>href="#hash-middle"</mark>&gt;Jump to Middle&lt;/a&gt; |
-  &lt;a <mark>href="#hash-end"</mark>&gt;Jump to End&lt;/a&gt;
+<mark>  &lt;a href=&quot;#hash-start&quot;&gt;Jump to Start&lt;/a&gt; |</mark>
+<mark>  &lt;a href=&quot;#hash-middle&quot;&gt;Jump to Middle&lt;/a&gt; |</mark>
+<mark>  &lt;a href=&quot;#hash-end&quot;&gt;Jump to End&lt;/a&gt;</mark>
 &lt;/p&gt;
 <mark>&lt;tabbed-interface&gt;</mark>
-  &lt;h3 <mark>id="hash-start"</mark>&gt;Start&lt;/h3&gt;
+<mark>  &lt;h3 id=&quot;hash-start&quot;&gt;Start&lt;/h3&gt;</mark>
   &lt;p&gt;Begin your visit in the entrance hall.&lt;/p&gt;
-  &lt;h3 <mark>id="hash-middle"</mark>&gt;Middle&lt;/h3&gt;
+<mark>  &lt;h3 id=&quot;hash-middle&quot;&gt;Middle&lt;/h3&gt;</mark>
   &lt;p&gt;Continue upstairs to the collection.&lt;/p&gt;
-  &lt;h3 <mark>id="hash-end"</mark>&gt;End&lt;/h3&gt;
+<mark>  &lt;h3 id=&quot;hash-end&quot;&gt;End&lt;/h3&gt;</mark>
   &lt;p&gt;Finish in the courtyard.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
 							<p>
 								<a href="#hash-start">Jump to Start</a> |
@@ -295,12 +305,11 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
+				</section>
 			</section>
-
 			<section id="navigation-options">
 				<h2>Change how people move between sections</h2>
-				<div class="demo-section" id="activate-on-focus">
+				<section class="demo-section" id="activate-on-focus">
 					<h3>Select tabs when they receive focus</h3>
 					<p>
 						Add <code>auto-activate</code> to select a tab as soon
@@ -308,6 +317,7 @@
 						panel change without pressing Enter or Space. Without
 						the attribute, focus and selection stay separate.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -316,17 +326,19 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Automatic activation HTML"
 								tabindex="0"
-							><code><mark>&lt;tabbed-interface auto-activate&gt;</mark>
+								aria-label="Automatic activation HTML"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface auto-activate=&quot;&quot;&gt;</mark>
   &lt;h3&gt;Morning&lt;/h3&gt;
   &lt;p&gt;Join the guided tour at 11am.&lt;/p&gt;
   &lt;h3&gt;Afternoon&lt;/h3&gt;
   &lt;p&gt;Drop into the workshop from 2pm.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
-							<tabbed-interface auto-activate>
+							<tabbed-interface auto-activate="">
 								<h3>Morning</h3>
 								<p>Join the guided tour at 11am.</p>
 								<h3>Afternoon</h3>
@@ -334,9 +346,8 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="tabs-after-content">
+				</section>
+				<section class="demo-section" id="tabs-after-content">
 					<h3>Place the tabs after the content</h3>
 					<p>
 						Add <code>tablist-after</code> to place tab controls
@@ -344,6 +355,7 @@
 						reading and keyboard order; check that the arrangement
 						suits your content.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
@@ -352,17 +364,19 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Tabs after content HTML"
 								tabindex="0"
-							><code><mark>&lt;tabbed-interface tablist-after&gt;</mark>
+								aria-label="Tabs after content HTML"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface tablist-after=&quot;&quot;&gt;</mark>
   &lt;h3&gt;Gallery one&lt;/h3&gt;
   &lt;p&gt;Paintings from the local collection.&lt;/p&gt;
   &lt;h3&gt;Gallery two&lt;/h3&gt;
   &lt;p&gt;Sculptures from visiting artists.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
-							<tabbed-interface tablist-after>
+							<tabbed-interface tablist-after="">
 								<h3>Gallery one</h3>
 								<p>Paintings from the local collection.</p>
 								<h3>Gallery two</h3>
@@ -370,9 +384,8 @@
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
+				</section>
 			</section>
-
 			<section class="demo-section" id="rendered-fit">
 				<h2>Show every section when labels don’t fit</h2>
 				<p>
@@ -390,7 +403,8 @@
 					Printing still shows all sections and original headings; the
 					selected tab and screen layout return afterward.
 				</p>
-				<div class="code-demo-pair responsive-demo-pair">
+
+				<div class="code-demo-pair">
 					<micro-lighter
 						class="code-panel"
 						language="html"
@@ -398,19 +412,21 @@
 						data-label="HTML"
 					>
 						<pre
-							aria-label="Rendered fit HTML"
 							tabindex="0"
-						><code><mark>&lt;tabbed-interface id="responsive-layout-demo"&gt;</mark>
+							aria-label="Rendered fit HTML"
+							data-language="html"
+						><code><mark>&lt;tabbed-interface id=&quot;responsive-layout-demo&quot;&gt;</mark>
   &lt;h3&gt;Understanding Progressive Enhancement&lt;/h3&gt;
   &lt;p&gt;Keep the original headings and content useful without scripts.&lt;/p&gt;
   &lt;h3&gt;Designing Accessible Interaction Patterns&lt;/h3&gt;
   &lt;p&gt;Plan names, keyboard operation, and focus together.&lt;/p&gt;
-  &lt;h3&gt;Supporting International&amp;shy;ized Tab Labels&lt;/h3&gt;
+  &lt;h3&gt;Supporting International­ized Tab Labels&lt;/h3&gt;
   &lt;p&gt;Allow room for translated labels.&lt;/p&gt;
   &lt;h3&gt;Testing Responsive Behavior Across Browsers&lt;/h3&gt;
   &lt;p&gt;Check the content at wide and narrow widths.&lt;/p&gt;
 <mark>&lt;/tabbed-interface&gt;</mark></code></pre>
 					</micro-lighter>
+
 					<div class="demo" data-demo-label="Live example">
 						<tabbed-interface id="responsive-layout-demo">
 							<h3>Understanding Progressive Enhancement</h3>
@@ -423,9 +439,7 @@
 								Plan names, keyboard operation, and focus
 								together.
 							</p>
-							<h3>
-								Supporting International&shy;ized Tab Labels
-							</h3>
+							<h3>Supporting International­ized Tab Labels</h3>
 							<p>Allow room for translated labels.</p>
 							<h3>Testing Responsive Behavior Across Browsers</h3>
 							<p>Check the content at wide and narrow widths.</p>
@@ -433,10 +447,9 @@
 					</div>
 				</div>
 			</section>
-
 			<section id="respond-to-selection">
 				<h2>Respond to selection in your application</h2>
-				<div class="demo-section" id="selection-events">
+				<section class="demo-section" id="selection-events">
 					<h3>Read the selected tab from an event</h3>
 					<p>
 						Listen for <code>tabbed-interface:change</code> on the
@@ -446,24 +459,52 @@
 						the generated tab and panel. Use
 						<code>textContent</code> to display the detail as text.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
-							language="javascript"
+							language="html"
 							controls="copy"
-							data-label="JavaScript"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Selection event JavaScript"
 								tabindex="0"
-							><code>const eventTabs = document.querySelector('#event-demo');
-const eventOutput = document.querySelector('#event-output');
-eventTabs.addEventListener(<mark>'tabbed-interface:change'</mark>, (event) =&gt; {
-  const { tabIndex, tabId, tabpanelId } = <mark>event.detail</mark>;
-  eventOutput.textContent =
-    `Tab changed: index=${tabIndex}, tabId=${tabId}, tabpanelId=${tabpanelId}`;
-});</code></pre>
+								aria-label="Selection event JavaScript"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface id=&quot;event-demo&quot;&gt;</mark>
+  &lt;h3 id=&quot;intro&quot;&gt;Introduction&lt;/h3&gt;
+  &lt;p&gt;Plan a route through the museum.&lt;/p&gt;
+  &lt;h3 id=&quot;details&quot;&gt;Details&lt;/h3&gt;
+  &lt;p&gt;Allow two hours for the full collection.&lt;/p&gt;
+  &lt;h3 id=&quot;api&quot;&gt;Further information&lt;/h3&gt;
+  &lt;p&gt;Ask the front desk about guided tours.&lt;/p&gt;
+<mark>&lt;/tabbed-interface&gt;</mark>
+&lt;div
+  id=&quot;event-output&quot;
+  class=&quot;output&quot;
+  data-message=&quot;Tab changed: index={tabIndex}, tabId={tabId}, tabpanelId={tabpanelId}&quot;
+&gt;
+  Waiting for tab change…
+&lt;/div&gt;
+
+&lt;script type="module"&gt;
+export function mount(root) {
+  const eventTabs = root.querySelector('#event-demo');
+  const eventOutput = root.querySelector('#event-output');
+  const update = (event) =&gt; {
+    eventOutput.textContent = eventOutput.dataset.message.replace(
+      /\{(tabIndex|tabId|tabpanelId)\}/g,
+<mark>      (_, key) =&gt; event.detail[key],</mark>
+    );
+  };
+<mark>  eventTabs.addEventListener('tabbed-interface:change', update);</mark>
+  return () =&gt;
+<mark>    eventTabs.removeEventListener('tabbed-interface:change', update);</mark>
+}
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
 							<tabbed-interface id="event-demo">
 								<h3 id="intro">Introduction</h3>
@@ -473,14 +514,17 @@ eventTabs.addEventListener(<mark>'tabbed-interface:change'</mark>, (event) =&gt;
 								<h3 id="api">Further information</h3>
 								<p>Ask the front desk about guided tours.</p>
 							</tabbed-interface>
-							<div id="event-output" class="output">
+							<div
+								id="event-output"
+								class="output"
+								data-message="Tab changed: index={tabIndex}, tabId={tabId}, tabpanelId={tabpanelId}"
+							>
 								Waiting for tab change…
 							</div>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="select-with-methods">
+				</section>
+				<section class="demo-section" id="select-with-methods">
 					<h3>Select a tab from another control</h3>
 					<p>
 						Use <code>first()</code>, <code>previous()</code>,
@@ -492,29 +536,122 @@ eventTabs.addEventListener(<mark>'tabbed-interface:change'</mark>, (event) =&gt;
 						focus. The extra controls appear only after the module
 						loads.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
-							language="javascript"
+							language="html"
 							controls="copy"
-							data-label="JavaScript"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Selection methods JavaScript"
 								tabindex="0"
-							><code>const programmaticTabs = document.querySelector('#programmatic-demo');
-const controls = document.querySelector('#selection-controls');
-const methods = {
-  first: () =&gt; programmaticTabs.<mark>first()</mark>,
-  previous: () =&gt; programmaticTabs.<mark>previous()</mark>,
-  next: () =&gt; programmaticTabs.<mark>next()</mark>,
-  last: () =&gt; programmaticTabs.<mark>last()</mark>,
-};
-controls.querySelectorAll('button').forEach((button) =&gt; {
-  button.addEventListener('click', methods[button.dataset.action]);
-});
-controls.hidden = false;</code></pre>
+								aria-label="Selection methods JavaScript"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface id=&quot;programmatic-demo&quot;&gt;</mark>
+  &lt;h3&gt;Panel A&lt;/h3&gt;
+  &lt;p&gt;Start in the entrance hall.&lt;/p&gt;
+  &lt;h3&gt;Panel B&lt;/h3&gt;
+  &lt;p&gt;Visit the temporary exhibition.&lt;/p&gt;
+  &lt;h3&gt;Panel C&lt;/h3&gt;
+  &lt;p&gt;Explore the permanent collection.&lt;/p&gt;
+  &lt;h3&gt;Panel D&lt;/h3&gt;
+  &lt;p&gt;Take a break in the courtyard.&lt;/p&gt;
+<mark>&lt;/tabbed-interface&gt;</mark>
+&lt;div class=&quot;controls&quot; id=&quot;selection-controls&quot; hidden=&quot;&quot;&gt;
+  &lt;button type=&quot;button&quot; data-action=&quot;first&quot;&gt;First&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-action=&quot;previous&quot;&gt;Previous&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-action=&quot;next&quot;&gt;Next&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-action=&quot;last&quot;&gt;Last&lt;/button&gt;
+&lt;/div&gt;
+&lt;div
+  id=&quot;programmatic-output&quot;
+  class=&quot;output&quot;
+  data-message=&quot;Current tab: {tabIndex}&quot;
+&gt;
+  Current tab: 0
+&lt;/div&gt;
+
+&lt;style&gt;
+<mark>#selection-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  flex-wrap: wrap;
+}
+
+#selection-controls button {
+  background: Canvas;
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+  color: CanvasText;
+  border: 1px solid CanvasText;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-block-start: 1rem;
+  margin-inline-end: 0.5rem;
+}
+
+#selection-controls button:active {
+  text-decoration: underline;
+}</mark>
+&lt;/style&gt;
+
+&lt;script type="module"&gt;
+export function mount(root) {
+  const registry = root.ownerDocument.defaultView.customElements;
+  let current = root;
+  let cleanup;
+  const initialize = () =&gt; {
+    if (!current) return;
+    const programmaticTabs = current.querySelector('#programmatic-demo');
+    const output = current.querySelector('#programmatic-output');
+    const controls = current.querySelector('#selection-controls');
+    const wasHidden = controls.hidden;
+    const methods = {
+<mark>      first: () =&gt; programmaticTabs.first(),</mark>
+<mark>      previous: () =&gt; programmaticTabs.previous(),</mark>
+<mark>      next: () =&gt; programmaticTabs.next(),</mark>
+<mark>      last: () =&gt; programmaticTabs.last(),</mark>
+    };
+    const buttons = [...controls.querySelectorAll('button')];
+    const update = (event) =&gt; {
+      output.textContent = output.dataset.message.replace(
+        '{tabIndex}',
+<mark>        event.detail.tabIndex,</mark>
+      );
+    };
+<mark>    programmaticTabs.addEventListener('tabbed-interface:change', update);</mark>
+    for (const button of buttons)
+      button.addEventListener('click', methods[button.dataset.action]);
+    controls.hidden = false;
+    cleanup = () =&gt; {
+      programmaticTabs.removeEventListener(
+<mark>        'tabbed-interface:change',</mark>
+        update,
+      );
+      for (const button of buttons)
+        button.removeEventListener(
+          'click',
+          methods[button.dataset.action],
+        );
+      controls.hidden = wasHidden;
+    };
+  };
+<mark>  if (registry.get('tabbed-interface')) initialize();</mark>
+<mark>  else registry.whenDefined('tabbed-interface').then(initialize);</mark>
+  return () =&gt; {
+    current = null;
+    cleanup?.();
+    cleanup = undefined;
+  };
+}
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
 							<tabbed-interface id="programmatic-demo">
 								<h3>Panel A</h3>
@@ -529,7 +666,7 @@ controls.hidden = false;</code></pre>
 							<div
 								class="controls"
 								id="selection-controls"
-								hidden
+								hidden=""
 							>
 								<button type="button" data-action="first">
 									First
@@ -544,14 +681,17 @@ controls.hidden = false;</code></pre>
 									Last
 								</button>
 							</div>
-							<div id="programmatic-output" class="output">
+							<div
+								id="programmatic-output"
+								class="output"
+								data-message="Current tab: {tabIndex}"
+							>
 								Current tab: 0
 							</div>
 						</div>
 					</div>
-				</div>
+				</section>
 			</section>
-
 			<section class="demo-section" id="presentation-control">
 				<h2>Switch presentation without replacing content</h2>
 				<p>
@@ -565,6 +705,7 @@ controls.hidden = false;</code></pre>
 					nodes. The controls remain hidden if the component cannot
 					load; the content remains available.
 				</p>
+
 				<div class="code-demo-pair">
 					<micro-lighter
 						class="code-panel"
@@ -573,45 +714,71 @@ controls.hidden = false;</code></pre>
 						data-label="HTML"
 					>
 						<pre
-							aria-label="State-preserving presentation control HTML"
 							tabindex="0"
-						><code>&lt;style&gt;
-  #presentation-controls {
-    margin-block-end: 1rem;
-  }
-  <mark>.presentation-example[data-layout='linear']::part(presentation)</mark> {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-    gap: 1rem;
-  }
-&lt;/style&gt;
-&lt;div id="presentation-controls" hidden&gt;
-  &lt;label for="presentation-mode"&gt;View sections&lt;/label&gt;
-  &lt;select id="presentation-mode"&gt;
-    &lt;option value="auto"&gt;Automatic&lt;/option&gt;
-    &lt;option value="tabs"&gt;Tabs&lt;/option&gt;
-    &lt;option value="linear"&gt;All sections&lt;/option&gt;
+							aria-label="State-preserving presentation control HTML"
+							data-language="html"
+						><code>&lt;div id=&quot;presentation-controls&quot; hidden=&quot;&quot;&gt;
+  &lt;label for=&quot;presentation-mode&quot;&gt;View sections&lt;/label&gt;
+  &lt;select id=&quot;presentation-mode&quot;&gt;
+    &lt;option value=&quot;auto&quot;&gt;Automatic&lt;/option&gt;
+    &lt;option value=&quot;tabs&quot;&gt;Tabs&lt;/option&gt;
+    &lt;option value=&quot;linear&quot;&gt;All sections&lt;/option&gt;
   &lt;/select&gt;
 &lt;/div&gt;
-<mark>&lt;tabbed-interface id="presentation-example" class="presentation-example"&gt;</mark>
+<mark>&lt;tabbed-interface id=&quot;presentation-example&quot; class=&quot;presentation-example&quot;&gt;</mark>
   &lt;h3&gt;Order details&lt;/h3&gt;
   &lt;p&gt;Two notebooks and a pencil.&lt;/p&gt;
   &lt;h3&gt;Delivery&lt;/h3&gt;
-  &lt;label&gt;Delivery note &lt;input name="delivery-note"&gt;&lt;/label&gt;
+  &lt;label&gt;Delivery note &lt;input name=&quot;delivery-note&quot; /&gt;&lt;/label&gt;
 <mark>&lt;/tabbed-interface&gt;</mark>
-&lt;script&gt;
-  <mark>customElements.whenDefined('tabbed-interface')</mark>.then(() =&gt; {
-    const mode = document.getElementById('presentation-mode');
-    const example = document.getElementById('presentation-example');
-    document.getElementById('presentation-controls').hidden = false;
-    mode.addEventListener('change', () =&gt; {
-      <mark>example.presentation = mode.value;</mark>
-    });
-  });
+
+&lt;style&gt;
+<mark>#presentation-controls {
+  margin-block-end: 1rem;
+}
+
+.presentation-example[data-layout='linear']::part(presentation) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+}</mark>
+&lt;/style&gt;
+
+&lt;script type="module"&gt;
+export function mount(root) {
+  const registry = root.ownerDocument.defaultView.customElements;
+  let current = root;
+  let cleanup;
+  const initialize = () =&gt; {
+    if (!current) return;
+    const mode = current.querySelector('#presentation-mode');
+    const example = current.querySelector('#presentation-example');
+    const controls = current.querySelector('#presentation-controls');
+    const wasHidden = controls.hidden;
+    const update = () =&gt; {
+<mark>      example.presentation = mode.value;</mark>
+    };
+    mode.addEventListener('change', update);
+    controls.hidden = false;
+    cleanup = () =&gt; {
+      mode.removeEventListener('change', update);
+      controls.hidden = wasHidden;
+    };
+  };
+<mark>  if (registry.get('tabbed-interface')) initialize();</mark>
+<mark>  else registry.whenDefined('tabbed-interface').then(initialize);</mark>
+  return () =&gt; {
+    current = null;
+    cleanup?.();
+    cleanup = undefined;
+  };
+}
+<mark>mount(document);</mark>
 &lt;/script&gt;</code></pre>
 					</micro-lighter>
+
 					<div class="demo" data-demo-label="Live example">
-						<div id="presentation-controls" hidden>
+						<div id="presentation-controls" hidden="">
 							<label for="presentation-mode">View sections</label>
 							<select id="presentation-mode">
 								<option value="auto">Automatic</option>
@@ -630,36 +797,17 @@ controls.hidden = false;</code></pre>
 								>Delivery note <input name="delivery-note"
 							/></label>
 						</tabbed-interface>
-						<script>
-							customElements
-								.whenDefined('tabbed-interface')
-								.then(() => {
-									const mode =
-										document.getElementById(
-											'presentation-mode',
-										);
-									const example = document.getElementById(
-										'presentation-example',
-									);
-									document.getElementById(
-										'presentation-controls',
-									).hidden = false;
-									mode.addEventListener('change', () => {
-										example.presentation = mode.value;
-									});
-								});
-						</script>
 					</div>
 				</div>
 			</section>
-
 			<section id="styling-tabs">
 				<h2>Style the tab controls</h2>
 				<p>
 					Style authored content with ordinary CSS and generated
-					controls with <code>::part()</code>. The component keeps
-					your original nodes, event listeners, live form values, and
-					form ownership. See the
+					controls with
+					<code>::part()</code>. The component keeps your original
+					nodes, event listeners, live form values, and form
+					ownership. See the
 					<a href="../README.md#styling">styling reference</a>
 					for parts and custom properties.
 				</p>
@@ -670,7 +818,7 @@ controls.hidden = false;</code></pre>
 					with readable foregrounds. Check your styles with keyboard
 					use and your users’ color settings.
 				</p>
-				<div class="demo-section" id="pill-tabs">
+				<section class="demo-section" id="pill-tabs">
 					<h3>Give tabs rounded outlines</h3>
 					<p>
 						Apply <code>class="pills"</code> to the component and
@@ -678,22 +826,34 @@ controls.hidden = false;</code></pre>
 						foreground and background; the browser still supplies
 						the keyboard focus outline.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
-							language="css"
+							language="html"
 							controls="copy"
-							data-label="CSS"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Pill tabs CSS"
 								tabindex="0"
-							><code><mark>tabbed-interface.pills::part(tablist)</mark> {
+								aria-label="Pill tabs CSS"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface class=&quot;pills&quot; show-headers=&quot;&quot;&gt;</mark>
+  &lt;h3&gt;Paintings&lt;/h3&gt;
+  &lt;p&gt;Landscapes and portraits from local artists.&lt;/p&gt;
+  &lt;h3&gt;Objects&lt;/h3&gt;
+  &lt;p&gt;Everyday objects from the city’s past.&lt;/p&gt;
+  &lt;h3&gt;Photographs&lt;/h3&gt;
+  &lt;p&gt;Street scenes from the archives.&lt;/p&gt;
+<mark>&lt;/tabbed-interface&gt;</mark>
+
+&lt;style&gt;
+<mark>tabbed-interface.pills::part(tablist) {
   gap: 8px;
   margin: 0 0 1em 0;
 }
 
-<mark>tabbed-interface.pills::part(tab)</mark> {
+tabbed-interface.pills::part(tab) {
   background-color: Canvas;
   background-color: color-mix(in srgb, CanvasText 8%, Canvas);
   color: CanvasText;
@@ -702,27 +862,29 @@ controls.hidden = false;</code></pre>
   padding: 0.5em 1.5em;
 }
 
-<mark>tabbed-interface.pills::part(tab):hover</mark> {
+tabbed-interface.pills::part(tab):hover {
   background-color: Canvas;
   background-color: color-mix(in srgb, CanvasText 16%, Canvas);
   color: CanvasText;
 }
 
-<mark>tabbed-interface.pills::part(selected)</mark>,
-<mark>tabbed-interface.pills::part(selected):hover</mark> {
+tabbed-interface.pills::part(selected),
+tabbed-interface.pills::part(selected):hover {
   background-color: CanvasText;
   color: Canvas;
   border-color: CanvasText;
 }
 
-<mark>tabbed-interface.pills::part(tabpanel)</mark> {
+tabbed-interface.pills::part(tabpanel) {
   background-color: Canvas;
   color: CanvasText;
   border: none;
-}</code></pre>
+}</mark>
+&lt;/style&gt;</code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
-							<tabbed-interface class="pills" show-headers>
+							<tabbed-interface class="pills" show-headers="">
 								<h3>Paintings</h3>
 								<p>
 									Landscapes and portraits from local artists.
@@ -734,9 +896,8 @@ controls.hidden = false;</code></pre>
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
-
-				<div class="demo-section" id="underlined-tabs">
+				</section>
+				<section class="demo-section" id="underlined-tabs">
 					<h3>Underline the selected tab</h3>
 					<p>
 						Apply <code>class="minimal"</code> and use a bottom
@@ -744,22 +905,34 @@ controls.hidden = false;</code></pre>
 						the selection border stays in place while the focus
 						outline moves. This example uses manual activation.
 					</p>
+
 					<div class="code-demo-pair">
 						<micro-lighter
 							class="code-panel"
-							language="css"
+							language="html"
 							controls="copy"
-							data-label="CSS"
+							data-label="HTML"
 						>
 							<pre
-								aria-label="Underlined tabs CSS"
 								tabindex="0"
-							><code><mark>tabbed-interface.minimal::part(tablist)</mark> {
+								aria-label="Underlined tabs CSS"
+								data-language="html"
+							><code><mark>&lt;tabbed-interface class=&quot;minimal&quot;&gt;</mark>
+  &lt;h3&gt;Design&lt;/h3&gt;
+  &lt;p&gt;Sketch the exhibition layout.&lt;/p&gt;
+  &lt;h3&gt;Develop&lt;/h3&gt;
+  &lt;p&gt;Prepare the displays and labels.&lt;/p&gt;
+  &lt;h3&gt;Deploy&lt;/h3&gt;
+  &lt;p&gt;Open the exhibition to visitors.&lt;/p&gt;
+<mark>&lt;/tabbed-interface&gt;</mark>
+
+&lt;style&gt;
+<mark>tabbed-interface.minimal::part(tablist) {
   gap: 0;
   margin: 0 0 -1px 0;
 }
 
-<mark>tabbed-interface.minimal::part(tab)</mark> {
+tabbed-interface.minimal::part(tab) {
   background: Canvas;
   color: CanvasText;
   border: none;
@@ -767,24 +940,26 @@ controls.hidden = false;</code></pre>
   padding: 0.75em 1em;
 }
 
-<mark>tabbed-interface.minimal::part(tab):hover</mark> {
+tabbed-interface.minimal::part(tab):hover {
   background: Canvas;
   background: color-mix(in srgb, CanvasText 16%, Canvas);
   color: CanvasText;
 }
 
-<mark>tabbed-interface.minimal::part(selected)</mark> {
+tabbed-interface.minimal::part(selected) {
   background: Canvas;
   color: CanvasText;
   border-bottom: 2px solid CanvasText;
 }
 
-<mark>tabbed-interface.minimal::part(tabpanel)</mark> {
+tabbed-interface.minimal::part(tabpanel) {
   padding: 1.5em 0;
   border: none;
   border-top: 2px solid CanvasText;
-}</code></pre>
+}</mark>
+&lt;/style&gt;</code></pre>
 						</micro-lighter>
+
 						<div class="demo" data-demo-label="Live example">
 							<tabbed-interface class="minimal">
 								<h3>Design</h3>
@@ -796,7 +971,7 @@ controls.hidden = false;</code></pre>
 							</tabbed-interface>
 						</div>
 					</div>
-				</div>
+				</section>
 			</section>
 		</main>
 
@@ -813,40 +988,8 @@ controls.hidden = false;</code></pre>
 
 		<script type="module">
 			import '../define.js';
-
-			const eventTabs = document.querySelector('#event-demo');
-			const eventOutput = document.querySelector('#event-output');
-			eventTabs.addEventListener('tabbed-interface:change', (event) => {
-				const { tabIndex, tabId, tabpanelId } = event.detail;
-				eventOutput.textContent = `Tab changed: index=${tabIndex}, tabId=${tabId}, tabpanelId=${tabpanelId}`;
-			});
-
-			const programmaticTabs =
-				document.querySelector('#programmatic-demo');
-			const programmaticOutput = document.querySelector(
-				'#programmatic-output',
-			);
-			programmaticTabs.addEventListener(
-				'tabbed-interface:change',
-				(event) => {
-					programmaticOutput.textContent = `Current tab: ${event.detail.tabIndex}`;
-				},
-			);
-			const controls = document.querySelector('#selection-controls');
-			const methods = {
-				first: () => programmaticTabs.first(),
-				previous: () => programmaticTabs.previous(),
-				next: () => programmaticTabs.next(),
-				last: () => programmaticTabs.last(),
-			};
-			controls.querySelectorAll('button').forEach((button) => {
-				button.addEventListener(
-					'click',
-					methods[button.dataset.action],
-				);
-			});
-			controls.hidden = false;
 		</script>
+		<script type="module" src="./example-behaviors.js"></script>
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

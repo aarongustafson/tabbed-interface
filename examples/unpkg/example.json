@@ -1,0 +1,14 @@
+{
+	"id": "unpkg-registration",
+	"title": "Load the definition helper",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"storybook": false,
+	"labels": { "code": "Guarded registration code 1", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "registration.html", "language": "html" }
+	]
+}

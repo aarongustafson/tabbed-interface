@@ -1,0 +1,87 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/tabbed-interface",
+	"component": {
+		"package": "@aarongustafson/tabbed-interface",
+		"tagName": "tabbed-interface",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"tabbed-interface.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Tabbed Interface Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"codeLiveTabs": false,
+			"registration": "register-local.html",
+			"sections": [
+				{ "example": "basic-use/example.json" },
+				{
+					"id": "selection-and-labels",
+					"title": "Choose the opening section and tab labels",
+					"description": "selection-and-labels.html",
+					"examples": [
+						"initial-selection/example.json",
+						"short-labels/example.json",
+						"visible-headings/example.json",
+						"link-to-sections/example.json"
+					]
+				},
+				{
+					"id": "navigation-options",
+					"title": "Change how people move between sections",
+					"description": "navigation-options.html",
+					"examples": [
+						"activate-on-focus/example.json",
+						"tabs-after-content/example.json"
+					]
+				},
+				{ "example": "rendered-fit/example.json" },
+				{
+					"id": "respond-to-selection",
+					"title": "Respond to selection in your application",
+					"description": "respond-to-selection.html",
+					"examples": [
+						"selection-events/example.json",
+						"select-with-methods/example.json"
+					]
+				},
+				{ "example": "presentation-control/example.json" },
+				{
+					"id": "styling-tabs",
+					"title": "Style the tab controls",
+					"description": "styling-tabs.html",
+					"examples": [
+						"pill-tabs/example.json",
+						"underlined-tabs/example.json"
+					]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "tabbed-interface via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"codeLiveTabs": false,
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "esm/example.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "tabbed-interface via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"codeLiveTabs": false,
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "unpkg/example.json" }]
+		}
+	]
+}

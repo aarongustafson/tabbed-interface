@@ -1,0 +1,9 @@
+#presentation-controls {
+	margin-block-end: 1rem;
+}
+
+.presentation-example[data-layout='linear']::part(presentation) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+	gap: 1rem;
+}

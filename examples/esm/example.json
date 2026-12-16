@@ -1,0 +1,14 @@
+{
+	"id": "esm-class-import",
+	"title": "Load the class and register the element",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"storybook": false,
+	"labels": { "code": "Class-only import code 1", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "registration.html", "language": "html" }
+	]
+}

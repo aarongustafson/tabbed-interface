@@ -1,0 +1,10 @@
+{
+	"id": "tabs-after-content",
+	"title": "Place the tabs after the content",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Tabs after content HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}
