@@ -15,20 +15,25 @@ export function mount(root) {
 			last: () => programmaticTabs.last(),
 		};
 		const buttons = [...controls.querySelectorAll('button')];
-		const update = (event) => {
+		const update = (tabIndex) => {
 			output.textContent = output.dataset.message.replace(
 				'{tabIndex}',
-				event.detail.tabIndex,
+				tabIndex,
 			);
 		};
-		programmaticTabs.addEventListener('tabbed-interface:change', update);
+		const handleChange = (event) => update(event.detail.tabIndex);
+		programmaticTabs.addEventListener(
+			'tabbed-interface:change',
+			handleChange,
+		);
+		update(programmaticTabs.activeIndex);
 		for (const button of buttons)
 			button.addEventListener('click', methods[button.dataset.action]);
 		controls.hidden = false;
 		cleanup = () => {
 			programmaticTabs.removeEventListener(
 				'tabbed-interface:change',
-				update,
+				handleChange,
 			);
 			for (const button of buttons)
 				button.removeEventListener(

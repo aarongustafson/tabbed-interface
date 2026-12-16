@@ -19,7 +19,7 @@
 		{
 			"file": "behavior.js",
 			"language": "javascript",
-			"highlight": ["L12-L15", "L21", "L24", "L30", "L41-L42"]
+			"highlight": ["L12-L15", "L24-L29", "L35", "L46-L47"]
 		}
 	]
 }

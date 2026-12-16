@@ -74,6 +74,8 @@ registration is separate from mounting. Displayed source is not executed.
 These behavior modules also accept `document`, as shown in the generated
 standalone samples. Style optional controls with `:not([hidden])` so their
 native hidden state works without the site’s shared demo shell.
+The selection-controls example reads the current active index when mounted,
+so its feedback stays accurate after a selection or a remount.
 
 ## Declare public runtime files
 

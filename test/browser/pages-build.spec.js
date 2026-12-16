@@ -142,7 +142,13 @@ test('copied catalog controls respect hidden without the private demo shell', as
 				window.location.href,
 			).href
 		);
-		return mount(document);
+		let dispose = mount(document);
+		return {
+			dispose: () => dispose(),
+			remount: () => {
+				dispose = mount(document);
+			},
+		};
 	});
 	try {
 		await expect(controls).toBeVisible();
@@ -152,7 +158,14 @@ test('copied catalog controls respect hidden without the private demo shell', as
 		await expect(page.locator('#programmatic-output')).toContainText(
 			'Current tab: 1',
 		);
-		await cleanup.evaluate((dispose) => dispose());
+		await cleanup.evaluate((behavior) => behavior.dispose());
+		await expect(controls).toBeHidden();
+		await page.getByRole('tab', { name: 'Panel C', exact: true }).click();
+		await cleanup.evaluate((behavior) => behavior.remount());
+		await expect(page.locator('#programmatic-output')).toContainText(
+			'Current tab: 2',
+		);
+		await cleanup.evaluate((behavior) => behavior.dispose());
 		await expect(controls).toBeHidden();
 	} finally {
 		await cleanup.dispose();

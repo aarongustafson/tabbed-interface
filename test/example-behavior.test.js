@@ -94,6 +94,23 @@ it('changes presentation without replacing entered content and stops after dispo
 	expect(example.presentation).toBe('linear');
 });
 
+it('initializes method feedback from the current selection on mount and remount', async () => {
+	const { root, mount } = await fixture('select-with-methods');
+	const tabs = root.querySelector('#programmatic-demo');
+	const output = root.querySelector('#programmatic-output');
+	await vi.waitFor(() => {
+		tabs.activeIndex = 2;
+		expect(tabs.activeIndex).toBe(2);
+	});
+	const dispose = mount(root);
+	disposers.push(dispose);
+	expect(output.textContent).toContain('Current tab: 2');
+	dispose();
+	tabs.activeIndex = 1;
+	disposers.push(mount(root));
+	expect(output.textContent).toContain('Current tab: 1');
+});
+
 it.each([
 	['select-with-methods', '#selection-controls'],
 	['presentation-control', '#presentation-controls'],

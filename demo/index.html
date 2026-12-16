@@ -617,20 +617,25 @@ export function mount(root) {
 <mark>      last: () =&gt; programmaticTabs.last(),</mark>
     };
     const buttons = [...controls.querySelectorAll('button')];
-    const update = (event) =&gt; {
+    const update = (tabIndex) =&gt; {
       output.textContent = output.dataset.message.replace(
         '{tabIndex}',
-<mark>        event.detail.tabIndex,</mark>
+        tabIndex,
       );
     };
-<mark>    programmaticTabs.addEventListener('tabbed-interface:change', update);</mark>
+<mark>    const handleChange = (event) =&gt; update(event.detail.tabIndex);</mark>
+<mark>    programmaticTabs.addEventListener(</mark>
+<mark>      'tabbed-interface:change',</mark>
+<mark>      handleChange,</mark>
+<mark>    );</mark>
+<mark>    update(programmaticTabs.activeIndex);</mark>
     for (const button of buttons)
       button.addEventListener('click', methods[button.dataset.action]);
     controls.hidden = false;
     cleanup = () =&gt; {
       programmaticTabs.removeEventListener(
 <mark>        'tabbed-interface:change',</mark>
-        update,
+        handleChange,
       );
       for (const button of buttons)
         button.removeEventListener(
