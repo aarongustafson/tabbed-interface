@@ -1,0 +1,10 @@
+{
+	"id": "rendered-fit",
+	"title": "Show every section when labels don’t fit",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Rendered fit HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

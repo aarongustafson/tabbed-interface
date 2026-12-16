@@ -1,0 +1,10 @@
+{
+	"id": "activate-on-focus",
+	"title": "Select tabs when they receive focus",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Automatic activation HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

@@ -1,0 +1,25 @@
+{
+	"id": "presentation-control",
+	"title": "Switch presentation without replacing content",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "State-preserving presentation control HTML",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"],
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "styles.css", "language": "css" },
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"highlight": ["L12", "L21-L22"]
+		}
+	]
+}

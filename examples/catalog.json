@@ -1,0 +1,434 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/tabbed-interface",
+	"component": {
+		"package": "@aarongustafson/tabbed-interface",
+		"tagName": "tabbed-interface",
+		"registrationExport": "./define.js",
+		"version": "3.3.0"
+	},
+	"styles": "tabbed-interface {\n\toverflow-wrap: normal;\n}\n\n:is(#event-output, #programmatic-output) {\n\tpadding: 1em;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-radius: 4px;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.875rem;\n\tmargin-block-start: 1rem;\n\tborder: 1px solid ButtonBorder;\n}\n\n.status {\n\tdisplay: inline-block;\n\tpadding: 0.25rem 0.5rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-radius: 3px;\n\tfont-size: 0.875rem;\n\tfont-weight: bold;\n\tmargin-inline-start: 0.5rem;\n}\n\n/* The long-title fit demonstration needs the section's full width. */\n#rendered-fit .code-demo-pair {\n\tgrid-template-columns: minmax(0, 1fr);\n}\n\n:is(#esm-class-import, #unpkg-registration) tabbed-interface {\n\tdisplay: block;\n\tmax-width: 720px;\n}\n\n:is(#esm-class-import, #unpkg-registration) tabbed-interface::part(tablist) {\n\tdisplay: flex;\n\tgap: 0.5rem;\n\tmargin-bottom: 1rem;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"tabbed-interface.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "basic-use",
+			"title": "Turn related sections into tabs",
+			"description": "<p>\n\tWrap headings and their content in\n\t<code>&lt;tabbed-interface&gt;</code>. The first direct-child heading’s\n\tlevel defines the sections. This page loads <code>../define.js</code> to\n\tregister the element. Without JavaScript, or if the module fails to load,\n\tthese headings and paragraphs remain readable together.\n</p>\n<p>\n\tTab into the selected tab, then use arrow keys to move focus. Press Enter or\n\tSpace to select the focused tab. Home and End move focus to the first and\n\tlast tabs. If the selected section contains a link or control, Enter or\n\tSpace also moves focus to its first matching focusable element; otherwise\n\tfocus stays on the tab.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Related sections HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface>\n  <h3>Opening hours</h3>\n  <p>Tuesday through Sunday, 10am to 5pm.</p>\n  <h3>Getting here</h3>\n  <p>The museum is across from Central Station.</p>\n  <h3>Contact</h3>\n  <p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface&gt;</mark>\n  &lt;h3&gt;Opening hours&lt;/h3&gt;\n  &lt;p&gt;Tuesday through Sunday, 10am to 5pm.&lt;/p&gt;\n  &lt;h3&gt;Getting here&lt;/h3&gt;\n  &lt;p&gt;The museum is across from Central Station.&lt;/p&gt;\n  &lt;h3&gt;Contact&lt;/h3&gt;\n  &lt;p&gt;Ask at the front desk for help planning your visit.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface>\n\t<h3>Opening hours</h3>\n\t<p>Tuesday through Sunday, 10am to 5pm.</p>\n\t<h3>Getting here</h3>\n\t<p>The museum is across from Central Station.</p>\n\t<h3>Contact</h3>\n\t<p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "initial-selection",
+			"title": "Start on another section",
+			"description": "<p>\n\tSet <code>default-tab=\"1\"</code> to select the second section initially. The\n\tindex starts at zero. You can also use a heading ID; an invalid value\n\tselects the first section. A matching URL fragment takes precedence when the\n\tcomponent initializes.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Initial selection HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface default-tab=\"1\">\n  <h3>By train</h3>\n  <p>Leave the station through the north exit.</p>\n  <h3>By bus</h3>\n  <p>Routes 4 and 12 stop outside the museum.</p>\n  <h3>By bicycle</h3>\n  <p>Cycle racks are beside the entrance.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface default-tab=&quot;1&quot;&gt;</mark>\n  &lt;h3&gt;By train&lt;/h3&gt;\n  &lt;p&gt;Leave the station through the north exit.&lt;/p&gt;\n  &lt;h3&gt;By bus&lt;/h3&gt;\n  &lt;p&gt;Routes 4 and 12 stop outside the museum.&lt;/p&gt;\n  &lt;h3&gt;By bicycle&lt;/h3&gt;\n  &lt;p&gt;Cycle racks are beside the entrance.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface default-tab=\"1\">\n\t<h3>By train</h3>\n\t<p>Leave the station through the north exit.</p>\n\t<h3>By bus</h3>\n\t<p>Routes 4 and 12 stop outside the museum.</p>\n\t<h3>By bicycle</h3>\n\t<p>Cycle racks are beside the entrance.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "short-labels",
+			"title": "Use shorter tab labels",
+			"description": "<p>\n\tSet <code>data-tab-short-name</code> on a heading to change the visible tab\n\tlabel. The full heading supplies the tab’s accessible name through\n\t<code>aria-label</code>; it isn’t the visible tab label. This example\n\texplicitly adds <code>show-headers</code> to request visible full headings\n\tin the panels too.\n</p>\n<p>\n\tChoose short labels that remain recognizable in the full headings, whether\n\tyou’re translating them or matching your application’s vocabulary. See the\n\t<a href=\"../README.md#selection-labels-and-links\">label reference</a>\n\tfor heading visibility behavior.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Short tab labels HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface show-headers=\"\">\n  <h3 data-tab-short-name=\"Hours\">Hours and admission prices</h3>\n  <p>Admission is free on the first Sunday of each month.</p>\n  <h3 data-tab-short-name=\"Travel\">Travel to the museum</h3>\n  <p>The station and bus stops are a short walk away.</p>\n  <h3 data-tab-short-name=\"Access\">Access during your visit</h3>\n  <p>A step-free entrance is on the east side.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface show-headers=&quot;&quot;&gt;</mark>\n<mark>  &lt;h3 data-tab-short-name=&quot;Hours&quot;&gt;Hours and admission prices&lt;/h3&gt;</mark>\n  &lt;p&gt;Admission is free on the first Sunday of each month.&lt;/p&gt;\n<mark>  &lt;h3 data-tab-short-name=&quot;Travel&quot;&gt;Travel to the museum&lt;/h3&gt;</mark>\n  &lt;p&gt;The station and bus stops are a short walk away.&lt;/p&gt;\n<mark>  &lt;h3 data-tab-short-name=&quot;Access&quot;&gt;Access during your visit&lt;/h3&gt;</mark>\n  &lt;p&gt;A step-free entrance is on the east side.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface show-headers=\"\">\n\t<h3 data-tab-short-name=\"Hours\">Hours and admission prices</h3>\n\t<p>Admission is free on the first Sunday of each month.</p>\n\t<h3 data-tab-short-name=\"Travel\">Travel to the museum</h3>\n\t<p>The station and bus stops are a short walk away.</p>\n\t<h3 data-tab-short-name=\"Access\">Access during your visit</h3>\n\t<p>A step-free entrance is on the east side.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "visible-headings",
+			"title": "Show headings inside panels",
+			"description": "<p>\n\tAdd <code>show-headers</code> to keep ordinary headings visible in tab\n\tlayout. Without it, ordinary headings are visually hidden, though assistive\n\ttechnology can still read them. Linear layout and printing show every\n\theading.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Visible headings HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface show-headers=\"\">\n  <h3>Current exhibition</h3>\n  <p>Explore photographs from the city archives.</p>\n  <h3>Permanent collection</h3>\n  <p>Discover objects from everyday life in the city.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface show-headers=&quot;&quot;&gt;</mark>\n  &lt;h3&gt;Current exhibition&lt;/h3&gt;\n  &lt;p&gt;Explore photographs from the city archives.&lt;/p&gt;\n  &lt;h3&gt;Permanent collection&lt;/h3&gt;\n  &lt;p&gt;Discover objects from everyday life in the city.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface show-headers=\"\">\n\t<h3>Current exhibition</h3>\n\t<p>Explore photographs from the city archives.</p>\n\t<h3>Permanent collection</h3>\n\t<p>Discover objects from everyday life in the city.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "link-to-sections",
+			"title": "Link to a section",
+			"description": "<p>\n\tGive each heading a unique ID and link to it with a URL fragment. These\n\tlinks select the matching section after upgrade and reach the native\n\theadings without JavaScript. Clicking a tab does not change the URL. Links\n\tto example blocks, such as\n\t<code>#link-to-sections</code>, don’t change selection.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Section links HTML", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<p>\n  <a href=\"#hash-start\">Jump to Start</a> |\n  <a href=\"#hash-middle\">Jump to Middle</a> |\n  <a href=\"#hash-end\">Jump to End</a>\n</p>\n<tabbed-interface>\n  <h3 id=\"hash-start\">Start</h3>\n  <p>Begin your visit in the entrance hall.</p>\n  <h3 id=\"hash-middle\">Middle</h3>\n  <p>Continue upstairs to the collection.</p>\n  <h3 id=\"hash-end\">End</h3>\n  <p>Finish in the courtyard.</p>\n</tabbed-interface>",
+					"marked": "&lt;p&gt;\n<mark>  &lt;a href=&quot;#hash-start&quot;&gt;Jump to Start&lt;/a&gt; |</mark>\n<mark>  &lt;a href=&quot;#hash-middle&quot;&gt;Jump to Middle&lt;/a&gt; |</mark>\n<mark>  &lt;a href=&quot;#hash-end&quot;&gt;Jump to End&lt;/a&gt;</mark>\n&lt;/p&gt;\n<mark>&lt;tabbed-interface&gt;</mark>\n<mark>  &lt;h3 id=&quot;hash-start&quot;&gt;Start&lt;/h3&gt;</mark>\n  &lt;p&gt;Begin your visit in the entrance hall.&lt;/p&gt;\n<mark>  &lt;h3 id=&quot;hash-middle&quot;&gt;Middle&lt;/h3&gt;</mark>\n  &lt;p&gt;Continue upstairs to the collection.&lt;/p&gt;\n<mark>  &lt;h3 id=&quot;hash-end&quot;&gt;End&lt;/h3&gt;</mark>\n  &lt;p&gt;Finish in the courtyard.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<p>\n\t<a href=\"#hash-start\">Jump to Start</a> |\n\t<a href=\"#hash-middle\">Jump to Middle</a> |\n\t<a href=\"#hash-end\">Jump to End</a>\n</p>\n<tabbed-interface>\n\t<h3 id=\"hash-start\">Start</h3>\n\t<p>Begin your visit in the entrance hall.</p>\n\t<h3 id=\"hash-middle\">Middle</h3>\n\t<p>Continue upstairs to the collection.</p>\n\t<h3 id=\"hash-end\">End</h3>\n\t<p>Finish in the courtyard.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "activate-on-focus",
+			"title": "Select tabs when they receive focus",
+			"description": "<p>\n\tAdd <code>auto-activate</code> to select a tab as soon as it receives focus.\n\tUse arrow keys here to see the panel change without pressing Enter or Space.\n\tWithout the attribute, focus and selection stay separate.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Automatic activation HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface auto-activate=\"\">\n  <h3>Morning</h3>\n  <p>Join the guided tour at 11am.</p>\n  <h3>Afternoon</h3>\n  <p>Drop into the workshop from 2pm.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface auto-activate=&quot;&quot;&gt;</mark>\n  &lt;h3&gt;Morning&lt;/h3&gt;\n  &lt;p&gt;Join the guided tour at 11am.&lt;/p&gt;\n  &lt;h3&gt;Afternoon&lt;/h3&gt;\n  &lt;p&gt;Drop into the workshop from 2pm.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface auto-activate=\"\">\n\t<h3>Morning</h3>\n\t<p>Join the guided tour at 11am.</p>\n\t<h3>Afternoon</h3>\n\t<p>Drop into the workshop from 2pm.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "tabs-after-content",
+			"title": "Place the tabs after the content",
+			"description": "<p>\n\tAdd <code>tablist-after</code> to place tab controls below the panels. This\n\talso changes their position in reading and keyboard order; check that the\n\tarrangement suits your content.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Tabs after content HTML",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface tablist-after=\"\">\n  <h3>Gallery one</h3>\n  <p>Paintings from the local collection.</p>\n  <h3>Gallery two</h3>\n  <p>Sculptures from visiting artists.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface tablist-after=&quot;&quot;&gt;</mark>\n  &lt;h3&gt;Gallery one&lt;/h3&gt;\n  &lt;p&gt;Paintings from the local collection.&lt;/p&gt;\n  &lt;h3&gt;Gallery two&lt;/h3&gt;\n  &lt;p&gt;Sculptures from visiting artists.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface tablist-after=\"\">\n\t<h3>Gallery one</h3>\n\t<p>Paintings from the local collection.</p>\n\t<h3>Gallery two</h3>\n\t<p>Sculptures from visiting artists.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "rendered-fit",
+			"title": "Show every section when labels don’t fit",
+			"description": "<p>\n\tResize the window to see these longer labels switch from tabs to linear\n\tsections. Fit depends on rendered labels, fonts, spacing, and selected-tab\n\tstyles—not a fixed viewport breakpoint. Labels can wrap inside their buttons\n\tas long as the complete tablist fits on one row.\n</p>\n<p>\n\tUse <code>presentation=\"tabs\"</code> only if you’ll handle tab overflow at\n\tevery width yourself. It disables this automatic switch. The older\n\t<code>fixed-tabs</code> option is deprecated but remains supported for\n\tcompatibility. Printing still shows all sections and original headings; the\n\tselected tab and screen layout return afterward.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Rendered fit HTML", "live": "Live example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface id=\"responsive-layout-demo\">\n  <h3>Understanding Progressive Enhancement</h3>\n  <p>Keep the original headings and content useful without scripts.</p>\n  <h3>Designing Accessible Interaction Patterns</h3>\n  <p>Plan names, keyboard operation, and focus together.</p>\n  <h3>Supporting International­ized Tab Labels</h3>\n  <p>Allow room for translated labels.</p>\n  <h3>Testing Responsive Behavior Across Browsers</h3>\n  <p>Check the content at wide and narrow widths.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface id=&quot;responsive-layout-demo&quot;&gt;</mark>\n  &lt;h3&gt;Understanding Progressive Enhancement&lt;/h3&gt;\n  &lt;p&gt;Keep the original headings and content useful without scripts.&lt;/p&gt;\n  &lt;h3&gt;Designing Accessible Interaction Patterns&lt;/h3&gt;\n  &lt;p&gt;Plan names, keyboard operation, and focus together.&lt;/p&gt;\n  &lt;h3&gt;Supporting International­ized Tab Labels&lt;/h3&gt;\n  &lt;p&gt;Allow room for translated labels.&lt;/p&gt;\n  &lt;h3&gt;Testing Responsive Behavior Across Browsers&lt;/h3&gt;\n  &lt;p&gt;Check the content at wide and narrow widths.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface id=\"responsive-layout-demo\">\n\t<h3>Understanding Progressive Enhancement</h3>\n\t<p>Keep the original headings and content useful without scripts.</p>\n\t<h3>Designing Accessible Interaction Patterns</h3>\n\t<p>Plan names, keyboard operation, and focus together.</p>\n\t<h3>Supporting International­ized Tab Labels</h3>\n\t<p>Allow room for translated labels.</p>\n\t<h3>Testing Responsive Behavior Across Browsers</h3>\n\t<p>Check the content at wide and narrow widths.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "selection-events",
+			"title": "Read the selected tab from an event",
+			"description": "<p>\n\tListen for <code>tabbed-interface:change</code> on the element. Select\n\tanother tab to update the output below. <code>tabIndex</code> starts at\n\tzero; <code>tabId</code> and <code>tabpanelId</code> identify the generated\n\ttab and panel. Use <code>textContent</code> to display the detail as text.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Selection event JavaScript",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface id=\"event-demo\">\n  <h3 id=\"intro\">Introduction</h3>\n  <p>Plan a route through the museum.</p>\n  <h3 id=\"details\">Details</h3>\n  <p>Allow two hours for the full collection.</p>\n  <h3 id=\"api\">Further information</h3>\n  <p>Ask the front desk about guided tours.</p>\n</tabbed-interface>\n<div\n  id=\"event-output\"\n  class=\"output\"\n  data-message=\"Tab changed: index={tabIndex}, tabId={tabId}, tabpanelId={tabpanelId}\"\n>\n  Waiting for tab change…\n</div>",
+					"marked": "<mark>&lt;tabbed-interface id=&quot;event-demo&quot;&gt;</mark>\n  &lt;h3 id=&quot;intro&quot;&gt;Introduction&lt;/h3&gt;\n  &lt;p&gt;Plan a route through the museum.&lt;/p&gt;\n  &lt;h3 id=&quot;details&quot;&gt;Details&lt;/h3&gt;\n  &lt;p&gt;Allow two hours for the full collection.&lt;/p&gt;\n  &lt;h3 id=&quot;api&quot;&gt;Further information&lt;/h3&gt;\n  &lt;p&gt;Ask the front desk about guided tours.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>\n&lt;div\n  id=&quot;event-output&quot;\n  class=&quot;output&quot;\n  data-message=&quot;Tab changed: index={tabIndex}, tabId={tabId}, tabpanelId={tabpanelId}&quot;\n&gt;\n  Waiting for tab change…\n&lt;/div&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const eventTabs = root.querySelector('#event-demo');\n  const eventOutput = root.querySelector('#event-output');\n  const update = (event) => {\n    eventOutput.textContent = eventOutput.dataset.message.replace(\n      /\\{(tabIndex|tabId|tabpanelId)\\}/g,\n      (_, key) => event.detail[key],\n    );\n  };\n  eventTabs.addEventListener('tabbed-interface:change', update);\n  return () =>\n    eventTabs.removeEventListener('tabbed-interface:change', update);\n}",
+					"marked": "export function mount(root) {\n  const eventTabs = root.querySelector('#event-demo');\n  const eventOutput = root.querySelector('#event-output');\n  const update = (event) =&gt; {\n    eventOutput.textContent = eventOutput.dataset.message.replace(\n      /\\{(tabIndex|tabId|tabpanelId)\\}/g,\n<mark>      (_, key) =&gt; event.detail[key],</mark>\n    );\n  };\n<mark>  eventTabs.addEventListener('tabbed-interface:change', update);</mark>\n  return () =&gt;\n<mark>    eventTabs.removeEventListener('tabbed-interface:change', update);</mark>\n}"
+				}
+			],
+			"html": "<tabbed-interface id=\"event-demo\">\n\t<h3 id=\"intro\">Introduction</h3>\n\t<p>Plan a route through the museum.</p>\n\t<h3 id=\"details\">Details</h3>\n\t<p>Allow two hours for the full collection.</p>\n\t<h3 id=\"api\">Further information</h3>\n\t<p>Ask the front desk about guided tours.</p>\n</tabbed-interface>\n<div\n\tid=\"event-output\"\n\tclass=\"output\"\n\tdata-message=\"Tab changed: index={tabIndex}, tabId={tabId}, tabpanelId={tabpanelId}\"\n>\n\tWaiting for tab change…\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst eventTabs = root.querySelector('#event-demo');\n\tconst eventOutput = root.querySelector('#event-output');\n\tconst update = (event) => {\n\t\teventOutput.textContent = eventOutput.dataset.message.replace(\n\t\t\t/\\{(tabIndex|tabId|tabpanelId)\\}/g,\n\t\t\t(_, key) => event.detail[key],\n\t\t);\n\t};\n\teventTabs.addEventListener('tabbed-interface:change', update);\n\treturn () =>\n\t\teventTabs.removeEventListener('tabbed-interface:change', update);\n}\n",
+			"behaviorPath": "../examples/selection-events/behavior.js"
+		},
+		{
+			"id": "select-with-methods",
+			"title": "Select a tab from another control",
+			"description": "<p>\n\tUse <code>first()</code>, <code>previous()</code>, <code>next()</code>, and\n\t<code>last()</code> to select and focus a tab. Previous and Next wrap at\n\teither end. You can also assign <code>activeIndex</code> to select without\n\tmoving focus. In linear layout, the methods remember selection without\n\thiding sections or moving focus. The extra controls appear only after the\n\tmodule loads.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Selection methods JavaScript",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"styles": ["styles.css"],
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface id=\"programmatic-demo\">\n  <h3>Panel A</h3>\n  <p>Start in the entrance hall.</p>\n  <h3>Panel B</h3>\n  <p>Visit the temporary exhibition.</p>\n  <h3>Panel C</h3>\n  <p>Explore the permanent collection.</p>\n  <h3>Panel D</h3>\n  <p>Take a break in the courtyard.</p>\n</tabbed-interface>\n<div class=\"controls\" id=\"selection-controls\" hidden=\"\">\n  <button type=\"button\" data-action=\"first\">First</button>\n  <button type=\"button\" data-action=\"previous\">Previous</button>\n  <button type=\"button\" data-action=\"next\">Next</button>\n  <button type=\"button\" data-action=\"last\">Last</button>\n</div>\n<div\n  id=\"programmatic-output\"\n  class=\"output\"\n  data-message=\"Current tab: {tabIndex}\"\n>\n  Current tab: 0\n</div>",
+					"marked": "<mark>&lt;tabbed-interface id=&quot;programmatic-demo&quot;&gt;</mark>\n  &lt;h3&gt;Panel A&lt;/h3&gt;\n  &lt;p&gt;Start in the entrance hall.&lt;/p&gt;\n  &lt;h3&gt;Panel B&lt;/h3&gt;\n  &lt;p&gt;Visit the temporary exhibition.&lt;/p&gt;\n  &lt;h3&gt;Panel C&lt;/h3&gt;\n  &lt;p&gt;Explore the permanent collection.&lt;/p&gt;\n  &lt;h3&gt;Panel D&lt;/h3&gt;\n  &lt;p&gt;Take a break in the courtyard.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>\n&lt;div class=&quot;controls&quot; id=&quot;selection-controls&quot; hidden=&quot;&quot;&gt;\n  &lt;button type=&quot;button&quot; data-action=&quot;first&quot;&gt;First&lt;/button&gt;\n  &lt;button type=&quot;button&quot; data-action=&quot;previous&quot;&gt;Previous&lt;/button&gt;\n  &lt;button type=&quot;button&quot; data-action=&quot;next&quot;&gt;Next&lt;/button&gt;\n  &lt;button type=&quot;button&quot; data-action=&quot;last&quot;&gt;Last&lt;/button&gt;\n&lt;/div&gt;\n&lt;div\n  id=&quot;programmatic-output&quot;\n  class=&quot;output&quot;\n  data-message=&quot;Current tab: {tabIndex}&quot;\n&gt;\n  Current tab: 0\n&lt;/div&gt;"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "#selection-controls:not([hidden]) {\n  display: flex;\n  gap: 0.5rem;\n  margin-block-start: 1rem;\n  flex-wrap: wrap;\n}\n\n#selection-controls button {\n  background: Canvas;\n  background: color-mix(in srgb, CanvasText 8%, Canvas);\n  color: CanvasText;\n  border: 1px solid CanvasText;\n  padding: 0.5rem 1rem;\n  border-radius: 4px;\n  font-size: 0.9rem;\n  font-weight: bold;\n  cursor: pointer;\n  margin-block-start: 1rem;\n  margin-inline-end: 0.5rem;\n}\n\n#selection-controls button:active {\n  text-decoration: underline;\n}",
+					"marked": "<mark>#selection-controls:not([hidden]) {\n  display: flex;\n  gap: 0.5rem;\n  margin-block-start: 1rem;\n  flex-wrap: wrap;\n}\n\n#selection-controls button {\n  background: Canvas;\n  background: color-mix(in srgb, CanvasText 8%, Canvas);\n  color: CanvasText;\n  border: 1px solid CanvasText;\n  padding: 0.5rem 1rem;\n  border-radius: 4px;\n  font-size: 0.9rem;\n  font-weight: bold;\n  cursor: pointer;\n  margin-block-start: 1rem;\n  margin-inline-end: 0.5rem;\n}\n\n#selection-controls button:active {\n  text-decoration: underline;\n}</mark>"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  let current = root;\n  let cleanup;\n  const initialize = () => {\n    if (!current) return;\n    const programmaticTabs = current.querySelector('#programmatic-demo');\n    const output = current.querySelector('#programmatic-output');\n    const controls = current.querySelector('#selection-controls');\n    const wasHidden = controls.hidden;\n    const methods = {\n      first: () => programmaticTabs.first(),\n      previous: () => programmaticTabs.previous(),\n      next: () => programmaticTabs.next(),\n      last: () => programmaticTabs.last(),\n    };\n    const buttons = [...controls.querySelectorAll('button')];\n    const update = (tabIndex) => {\n      output.textContent = output.dataset.message.replace(\n        '{tabIndex}',\n        tabIndex,\n      );\n    };\n    const handleChange = (event) => update(event.detail.tabIndex);\n    programmaticTabs.addEventListener(\n      'tabbed-interface:change',\n      handleChange,\n    );\n    update(programmaticTabs.activeIndex);\n    for (const button of buttons)\n      button.addEventListener('click', methods[button.dataset.action]);\n    controls.hidden = false;\n    cleanup = () => {\n      programmaticTabs.removeEventListener(\n        'tabbed-interface:change',\n        handleChange,\n      );\n      for (const button of buttons)\n        button.removeEventListener(\n          'click',\n          methods[button.dataset.action],\n        );\n      controls.hidden = wasHidden;\n    };\n  };\n  if (registry.get('tabbed-interface')) initialize();\n  else registry.whenDefined('tabbed-interface').then(initialize);\n  return () => {\n    current = null;\n    cleanup?.();\n    cleanup = undefined;\n  };\n}",
+					"marked": "export function mount(root) {\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  let current = root;\n  let cleanup;\n  const initialize = () =&gt; {\n    if (!current) return;\n    const programmaticTabs = current.querySelector('#programmatic-demo');\n    const output = current.querySelector('#programmatic-output');\n    const controls = current.querySelector('#selection-controls');\n    const wasHidden = controls.hidden;\n    const methods = {\n<mark>      first: () =&gt; programmaticTabs.first(),</mark>\n<mark>      previous: () =&gt; programmaticTabs.previous(),</mark>\n<mark>      next: () =&gt; programmaticTabs.next(),</mark>\n<mark>      last: () =&gt; programmaticTabs.last(),</mark>\n    };\n    const buttons = [...controls.querySelectorAll('button')];\n    const update = (tabIndex) =&gt; {\n      output.textContent = output.dataset.message.replace(\n        '{tabIndex}',\n        tabIndex,\n      );\n    };\n<mark>    const handleChange = (event) =&gt; update(event.detail.tabIndex);</mark>\n<mark>    programmaticTabs.addEventListener(</mark>\n<mark>      'tabbed-interface:change',</mark>\n<mark>      handleChange,</mark>\n<mark>    );</mark>\n<mark>    update(programmaticTabs.activeIndex);</mark>\n    for (const button of buttons)\n      button.addEventListener('click', methods[button.dataset.action]);\n    controls.hidden = false;\n    cleanup = () =&gt; {\n      programmaticTabs.removeEventListener(\n<mark>        'tabbed-interface:change',</mark>\n        handleChange,\n      );\n      for (const button of buttons)\n        button.removeEventListener(\n          'click',\n          methods[button.dataset.action],\n        );\n      controls.hidden = wasHidden;\n    };\n  };\n<mark>  if (registry.get('tabbed-interface')) initialize();</mark>\n<mark>  else registry.whenDefined('tabbed-interface').then(initialize);</mark>\n  return () =&gt; {\n    current = null;\n    cleanup?.();\n    cleanup = undefined;\n  };\n}"
+				}
+			],
+			"html": "<tabbed-interface id=\"programmatic-demo\">\n\t<h3>Panel A</h3>\n\t<p>Start in the entrance hall.</p>\n\t<h3>Panel B</h3>\n\t<p>Visit the temporary exhibition.</p>\n\t<h3>Panel C</h3>\n\t<p>Explore the permanent collection.</p>\n\t<h3>Panel D</h3>\n\t<p>Take a break in the courtyard.</p>\n</tabbed-interface>\n<div class=\"controls\" id=\"selection-controls\" hidden=\"\">\n\t<button type=\"button\" data-action=\"first\">First</button>\n\t<button type=\"button\" data-action=\"previous\">Previous</button>\n\t<button type=\"button\" data-action=\"next\">Next</button>\n\t<button type=\"button\" data-action=\"last\">Last</button>\n</div>\n<div\n\tid=\"programmatic-output\"\n\tclass=\"output\"\n\tdata-message=\"Current tab: {tabIndex}\"\n>\n\tCurrent tab: 0\n</div>\n",
+			"styles": "#selection-controls:not([hidden]) {\n\tdisplay: flex;\n\tgap: 0.5rem;\n\tmargin-block-start: 1rem;\n\tflex-wrap: wrap;\n}\n\n#selection-controls button {\n\tbackground: Canvas;\n\tbackground: color-mix(in srgb, CanvasText 8%, Canvas);\n\tcolor: CanvasText;\n\tborder: 1px solid CanvasText;\n\tpadding: 0.5rem 1rem;\n\tborder-radius: 4px;\n\tfont-size: 0.9rem;\n\tfont-weight: bold;\n\tcursor: pointer;\n\tmargin-block-start: 1rem;\n\tmargin-inline-end: 0.5rem;\n}\n\n#selection-controls button:active {\n\ttext-decoration: underline;\n}\n",
+			"behavior": "export function mount(root) {\n\tconst registry = (root.ownerDocument ?? root).defaultView.customElements;\n\tlet current = root;\n\tlet cleanup;\n\tconst initialize = () => {\n\t\tif (!current) return;\n\t\tconst programmaticTabs = current.querySelector('#programmatic-demo');\n\t\tconst output = current.querySelector('#programmatic-output');\n\t\tconst controls = current.querySelector('#selection-controls');\n\t\tconst wasHidden = controls.hidden;\n\t\tconst methods = {\n\t\t\tfirst: () => programmaticTabs.first(),\n\t\t\tprevious: () => programmaticTabs.previous(),\n\t\t\tnext: () => programmaticTabs.next(),\n\t\t\tlast: () => programmaticTabs.last(),\n\t\t};\n\t\tconst buttons = [...controls.querySelectorAll('button')];\n\t\tconst update = (tabIndex) => {\n\t\t\toutput.textContent = output.dataset.message.replace(\n\t\t\t\t'{tabIndex}',\n\t\t\t\ttabIndex,\n\t\t\t);\n\t\t};\n\t\tconst handleChange = (event) => update(event.detail.tabIndex);\n\t\tprogrammaticTabs.addEventListener(\n\t\t\t'tabbed-interface:change',\n\t\t\thandleChange,\n\t\t);\n\t\tupdate(programmaticTabs.activeIndex);\n\t\tfor (const button of buttons)\n\t\t\tbutton.addEventListener('click', methods[button.dataset.action]);\n\t\tcontrols.hidden = false;\n\t\tcleanup = () => {\n\t\t\tprogrammaticTabs.removeEventListener(\n\t\t\t\t'tabbed-interface:change',\n\t\t\t\thandleChange,\n\t\t\t);\n\t\t\tfor (const button of buttons)\n\t\t\t\tbutton.removeEventListener(\n\t\t\t\t\t'click',\n\t\t\t\t\tmethods[button.dataset.action],\n\t\t\t\t);\n\t\t\tcontrols.hidden = wasHidden;\n\t\t};\n\t};\n\tif (registry.get('tabbed-interface')) initialize();\n\telse registry.whenDefined('tabbed-interface').then(initialize);\n\treturn () => {\n\t\tcurrent = null;\n\t\tcleanup?.();\n\t\tcleanup = undefined;\n\t};\n}\n",
+			"behaviorPath": "../examples/select-with-methods/behavior.js"
+		},
+		{
+			"id": "presentation-control",
+			"title": "Switch presentation without replacing content",
+			"description": "<p>\n\tUse <code>presentation</code> to choose automatic fitting, tabs, or all\n\tsections. The <code>presentation</code> CSS part makes the expanded view a\n\tresponsive grid. The read-only <code>layout</code> property reports the\n\tactual view, including automatic fitting and print. Enter a delivery note\n\tand change the view: selection, entered text, and nested component state\n\tstay attached to the original nodes. The controls remain hidden if the\n\tcomponent cannot load; the content remains available.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "State-preserving presentation control HTML",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "example.html",
+				"styles": ["styles.css"],
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<div id=\"presentation-controls\" hidden=\"\">\n  <label for=\"presentation-mode\">View sections</label>\n  <select id=\"presentation-mode\">\n    <option value=\"auto\">Automatic</option>\n    <option value=\"tabs\">Tabs</option>\n    <option value=\"linear\">All sections</option>\n  </select>\n</div>\n<tabbed-interface id=\"presentation-example\" class=\"presentation-example\">\n  <h3>Order details</h3>\n  <p>Two notebooks and a pencil.</p>\n  <h3>Delivery</h3>\n  <label>Delivery note <input name=\"delivery-note\" /></label>\n</tabbed-interface>",
+					"marked": "&lt;div id=&quot;presentation-controls&quot; hidden=&quot;&quot;&gt;\n  &lt;label for=&quot;presentation-mode&quot;&gt;View sections&lt;/label&gt;\n  &lt;select id=&quot;presentation-mode&quot;&gt;\n    &lt;option value=&quot;auto&quot;&gt;Automatic&lt;/option&gt;\n    &lt;option value=&quot;tabs&quot;&gt;Tabs&lt;/option&gt;\n    &lt;option value=&quot;linear&quot;&gt;All sections&lt;/option&gt;\n  &lt;/select&gt;\n&lt;/div&gt;\n<mark>&lt;tabbed-interface id=&quot;presentation-example&quot; class=&quot;presentation-example&quot;&gt;</mark>\n  &lt;h3&gt;Order details&lt;/h3&gt;\n  &lt;p&gt;Two notebooks and a pencil.&lt;/p&gt;\n  &lt;h3&gt;Delivery&lt;/h3&gt;\n  &lt;label&gt;Delivery note &lt;input name=&quot;delivery-note&quot; /&gt;&lt;/label&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "#presentation-controls {\n  margin-block-end: 1rem;\n}\n\n.presentation-example[data-layout='linear']::part(presentation) {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));\n  gap: 1rem;\n}",
+					"marked": "<mark>#presentation-controls {\n  margin-block-end: 1rem;\n}\n\n.presentation-example[data-layout='linear']::part(presentation) {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));\n  gap: 1rem;\n}</mark>"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  let current = root;\n  let cleanup;\n  const initialize = () => {\n    if (!current) return;\n    const mode = current.querySelector('#presentation-mode');\n    const example = current.querySelector('#presentation-example');\n    const controls = current.querySelector('#presentation-controls');\n    const wasHidden = controls.hidden;\n    const update = () => {\n      example.presentation = mode.value;\n    };\n    mode.addEventListener('change', update);\n    controls.hidden = false;\n    cleanup = () => {\n      mode.removeEventListener('change', update);\n      controls.hidden = wasHidden;\n    };\n  };\n  if (registry.get('tabbed-interface')) initialize();\n  else registry.whenDefined('tabbed-interface').then(initialize);\n  return () => {\n    current = null;\n    cleanup?.();\n    cleanup = undefined;\n  };\n}",
+					"marked": "export function mount(root) {\n  const registry = (root.ownerDocument ?? root).defaultView.customElements;\n  let current = root;\n  let cleanup;\n  const initialize = () =&gt; {\n    if (!current) return;\n    const mode = current.querySelector('#presentation-mode');\n    const example = current.querySelector('#presentation-example');\n    const controls = current.querySelector('#presentation-controls');\n    const wasHidden = controls.hidden;\n    const update = () =&gt; {\n<mark>      example.presentation = mode.value;</mark>\n    };\n    mode.addEventListener('change', update);\n    controls.hidden = false;\n    cleanup = () =&gt; {\n      mode.removeEventListener('change', update);\n      controls.hidden = wasHidden;\n    };\n  };\n<mark>  if (registry.get('tabbed-interface')) initialize();</mark>\n<mark>  else registry.whenDefined('tabbed-interface').then(initialize);</mark>\n  return () =&gt; {\n    current = null;\n    cleanup?.();\n    cleanup = undefined;\n  };\n}"
+				}
+			],
+			"html": "<div id=\"presentation-controls\" hidden=\"\">\n\t<label for=\"presentation-mode\">View sections</label>\n\t<select id=\"presentation-mode\">\n\t\t<option value=\"auto\">Automatic</option>\n\t\t<option value=\"tabs\">Tabs</option>\n\t\t<option value=\"linear\">All sections</option>\n\t</select>\n</div>\n<tabbed-interface id=\"presentation-example\" class=\"presentation-example\">\n\t<h3>Order details</h3>\n\t<p>Two notebooks and a pencil.</p>\n\t<h3>Delivery</h3>\n\t<label>Delivery note <input name=\"delivery-note\" /></label>\n</tabbed-interface>\n",
+			"styles": "#presentation-controls {\n\tmargin-block-end: 1rem;\n}\n\n.presentation-example[data-layout='linear']::part(presentation) {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));\n\tgap: 1rem;\n}\n",
+			"behavior": "export function mount(root) {\n\tconst registry = (root.ownerDocument ?? root).defaultView.customElements;\n\tlet current = root;\n\tlet cleanup;\n\tconst initialize = () => {\n\t\tif (!current) return;\n\t\tconst mode = current.querySelector('#presentation-mode');\n\t\tconst example = current.querySelector('#presentation-example');\n\t\tconst controls = current.querySelector('#presentation-controls');\n\t\tconst wasHidden = controls.hidden;\n\t\tconst update = () => {\n\t\t\texample.presentation = mode.value;\n\t\t};\n\t\tmode.addEventListener('change', update);\n\t\tcontrols.hidden = false;\n\t\tcleanup = () => {\n\t\t\tmode.removeEventListener('change', update);\n\t\t\tcontrols.hidden = wasHidden;\n\t\t};\n\t};\n\tif (registry.get('tabbed-interface')) initialize();\n\telse registry.whenDefined('tabbed-interface').then(initialize);\n\treturn () => {\n\t\tcurrent = null;\n\t\tcleanup?.();\n\t\tcleanup = undefined;\n\t};\n}\n",
+			"behaviorPath": "../examples/presentation-control/behavior.js"
+		},
+		{
+			"id": "pill-tabs",
+			"title": "Give tabs rounded outlines",
+			"description": "<p>\n\tApply <code>class=\"pills\"</code> to the component and use these part rules.\n\tThe selected tab reverses the foreground and background; the browser still\n\tsupplies the keyboard focus outline.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Pill tabs CSS", "live": "Live example" },
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface class=\"pills\" show-headers=\"\">\n  <h3>Paintings</h3>\n  <p>Landscapes and portraits from local artists.</p>\n  <h3>Objects</h3>\n  <p>Everyday objects from the city’s past.</p>\n  <h3>Photographs</h3>\n  <p>Street scenes from the archives.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface class=&quot;pills&quot; show-headers=&quot;&quot;&gt;</mark>\n  &lt;h3&gt;Paintings&lt;/h3&gt;\n  &lt;p&gt;Landscapes and portraits from local artists.&lt;/p&gt;\n  &lt;h3&gt;Objects&lt;/h3&gt;\n  &lt;p&gt;Everyday objects from the city’s past.&lt;/p&gt;\n  &lt;h3&gt;Photographs&lt;/h3&gt;\n  &lt;p&gt;Street scenes from the archives.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "tabbed-interface.pills::part(tablist) {\n  gap: 8px;\n  margin: 0 0 1em 0;\n}\n\ntabbed-interface.pills::part(tab) {\n  background-color: Canvas;\n  background-color: color-mix(in srgb, CanvasText 8%, Canvas);\n  color: CanvasText;\n  border: 1px solid CanvasText;\n  border-radius: 999px;\n  padding: 0.5em 1.5em;\n}\n\ntabbed-interface.pills::part(tab):hover {\n  background-color: Canvas;\n  background-color: color-mix(in srgb, CanvasText 16%, Canvas);\n  color: CanvasText;\n}\n\ntabbed-interface.pills::part(selected),\ntabbed-interface.pills::part(selected):hover {\n  background-color: CanvasText;\n  color: Canvas;\n  border-color: CanvasText;\n}\n\ntabbed-interface.pills::part(tabpanel) {\n  background-color: Canvas;\n  color: CanvasText;\n  border: none;\n}",
+					"marked": "<mark>tabbed-interface.pills::part(tablist) {\n  gap: 8px;\n  margin: 0 0 1em 0;\n}\n\ntabbed-interface.pills::part(tab) {\n  background-color: Canvas;\n  background-color: color-mix(in srgb, CanvasText 8%, Canvas);\n  color: CanvasText;\n  border: 1px solid CanvasText;\n  border-radius: 999px;\n  padding: 0.5em 1.5em;\n}\n\ntabbed-interface.pills::part(tab):hover {\n  background-color: Canvas;\n  background-color: color-mix(in srgb, CanvasText 16%, Canvas);\n  color: CanvasText;\n}\n\ntabbed-interface.pills::part(selected),\ntabbed-interface.pills::part(selected):hover {\n  background-color: CanvasText;\n  color: Canvas;\n  border-color: CanvasText;\n}\n\ntabbed-interface.pills::part(tabpanel) {\n  background-color: Canvas;\n  color: CanvasText;\n  border: none;\n}</mark>"
+				}
+			],
+			"html": "<tabbed-interface class=\"pills\" show-headers=\"\">\n\t<h3>Paintings</h3>\n\t<p>Landscapes and portraits from local artists.</p>\n\t<h3>Objects</h3>\n\t<p>Everyday objects from the city’s past.</p>\n\t<h3>Photographs</h3>\n\t<p>Street scenes from the archives.</p>\n</tabbed-interface>\n",
+			"styles": "tabbed-interface.pills::part(tablist) {\n\tgap: 8px;\n\tmargin: 0 0 1em 0;\n}\n\ntabbed-interface.pills::part(tab) {\n\tbackground-color: Canvas;\n\tbackground-color: color-mix(in srgb, CanvasText 8%, Canvas);\n\tcolor: CanvasText;\n\tborder: 1px solid CanvasText;\n\tborder-radius: 999px;\n\tpadding: 0.5em 1.5em;\n}\n\ntabbed-interface.pills::part(tab):hover {\n\tbackground-color: Canvas;\n\tbackground-color: color-mix(in srgb, CanvasText 16%, Canvas);\n\tcolor: CanvasText;\n}\n\ntabbed-interface.pills::part(selected),\ntabbed-interface.pills::part(selected):hover {\n\tbackground-color: CanvasText;\n\tcolor: Canvas;\n\tborder-color: CanvasText;\n}\n\ntabbed-interface.pills::part(tabpanel) {\n\tbackground-color: Canvas;\n\tcolor: CanvasText;\n\tborder: none;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "underlined-tabs",
+			"title": "Underline the selected tab",
+			"description": "<p>\n\tApply <code>class=\"minimal\"</code> and use a bottom border to mark\n\tselection. Arrow to an unselected tab: the selection border stays in place\n\twhile the focus outline moves. This example uses manual activation.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Underlined tabs CSS", "live": "Live example" },
+			"live": { "html": "example.html", "styles": ["styles.css"] },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface class=\"minimal\">\n  <h3>Design</h3>\n  <p>Sketch the exhibition layout.</p>\n  <h3>Develop</h3>\n  <p>Prepare the displays and labels.</p>\n  <h3>Deploy</h3>\n  <p>Open the exhibition to visitors.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface class=&quot;minimal&quot;&gt;</mark>\n  &lt;h3&gt;Design&lt;/h3&gt;\n  &lt;p&gt;Sketch the exhibition layout.&lt;/p&gt;\n  &lt;h3&gt;Develop&lt;/h3&gt;\n  &lt;p&gt;Prepare the displays and labels.&lt;/p&gt;\n  &lt;h3&gt;Deploy&lt;/h3&gt;\n  &lt;p&gt;Open the exhibition to visitors.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				},
+				{
+					"file": "styles.css",
+					"language": "css",
+					"code": "tabbed-interface.minimal::part(tablist) {\n  gap: 0;\n  margin: 0 0 -1px 0;\n}\n\ntabbed-interface.minimal::part(tab) {\n  background: Canvas;\n  color: CanvasText;\n  border: none;\n  border-radius: 0;\n  padding: 0.75em 1em;\n}\n\ntabbed-interface.minimal::part(tab):hover {\n  background: Canvas;\n  background: color-mix(in srgb, CanvasText 16%, Canvas);\n  color: CanvasText;\n}\n\ntabbed-interface.minimal::part(selected) {\n  background: Canvas;\n  color: CanvasText;\n  border-bottom: 2px solid CanvasText;\n}\n\ntabbed-interface.minimal::part(tabpanel) {\n  padding: 1.5em 0;\n  border: none;\n  border-top: 2px solid CanvasText;\n}",
+					"marked": "<mark>tabbed-interface.minimal::part(tablist) {\n  gap: 0;\n  margin: 0 0 -1px 0;\n}\n\ntabbed-interface.minimal::part(tab) {\n  background: Canvas;\n  color: CanvasText;\n  border: none;\n  border-radius: 0;\n  padding: 0.75em 1em;\n}\n\ntabbed-interface.minimal::part(tab):hover {\n  background: Canvas;\n  background: color-mix(in srgb, CanvasText 16%, Canvas);\n  color: CanvasText;\n}\n\ntabbed-interface.minimal::part(selected) {\n  background: Canvas;\n  color: CanvasText;\n  border-bottom: 2px solid CanvasText;\n}\n\ntabbed-interface.minimal::part(tabpanel) {\n  padding: 1.5em 0;\n  border: none;\n  border-top: 2px solid CanvasText;\n}</mark>"
+				}
+			],
+			"html": "<tabbed-interface class=\"minimal\">\n\t<h3>Design</h3>\n\t<p>Sketch the exhibition layout.</p>\n\t<h3>Develop</h3>\n\t<p>Prepare the displays and labels.</p>\n\t<h3>Deploy</h3>\n\t<p>Open the exhibition to visitors.</p>\n</tabbed-interface>\n",
+			"styles": "tabbed-interface.minimal::part(tablist) {\n\tgap: 0;\n\tmargin: 0 0 -1px 0;\n}\n\ntabbed-interface.minimal::part(tab) {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder: none;\n\tborder-radius: 0;\n\tpadding: 0.75em 1em;\n}\n\ntabbed-interface.minimal::part(tab):hover {\n\tbackground: Canvas;\n\tbackground: color-mix(in srgb, CanvasText 16%, Canvas);\n\tcolor: CanvasText;\n}\n\ntabbed-interface.minimal::part(selected) {\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-bottom: 2px solid CanvasText;\n}\n\ntabbed-interface.minimal::part(tabpanel) {\n\tpadding: 1.5em 0;\n\tborder: none;\n\tborder-top: 2px solid CanvasText;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "esm-class-import",
+			"title": "Load the class and register the element",
+			"description": "<p>\n\tImporting the class does not register it. Register once to enhance the\n\toriginal sections. Without JavaScript, or if the module fails to load, all\n\theadings and content remain readable. If the tabs don’t fit on one row, the\n\tcomponent also shows every section.\n</p>\n<p>\n\tTab into the selected tab and use arrow keys to move focus. Press Enter or\n\tSpace to select it. Home and End move focus to the first and last tabs.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"storybook": false,
+			"labels": {
+				"code": "Class-only import code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface>\n  <h2>Opening hours</h2>\n  <p>Tuesday through Sunday, 10am to 5pm.</p>\n  <h2>Getting here</h2>\n  <p>The museum is across from Central Station.</p>\n  <h2>Contact</h2>\n  <p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface&gt;</mark>\n  &lt;h2&gt;Opening hours&lt;/h2&gt;\n  &lt;p&gt;Tuesday through Sunday, 10am to 5pm.&lt;/p&gt;\n  &lt;h2&gt;Getting here&lt;/h2&gt;\n  &lt;p&gt;The museum is across from Central Station.&lt;/p&gt;\n  &lt;h2&gt;Contact&lt;/h2&gt;\n  &lt;p&gt;Ask at the front desk for help planning your visit.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				},
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.0/tabbed-interface.js?bundle&target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.0/tabbed-interface.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n&lt;/script&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface>\n\t<h2>Opening hours</h2>\n\t<p>Tuesday through Sunday, 10am to 5pm.</p>\n\t<h2>Getting here</h2>\n\t<p>The museum is across from Central Station.</p>\n\t<h2>Contact</h2>\n\t<p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-registration",
+			"title": "Load the definition helper",
+			"description": "<p>\n\tImporting the helper registers the default element when supported. Calling\n\tit again is safe. Without JavaScript, or if the module fails to load, all\n\theadings and content remain readable. If the tabs don’t fit on one row, the\n\tcomponent also shows every section.\n</p>\n<p>\n\tTab into the selected tab and use arrow keys to move focus. Press Enter or\n\tSpace to select it. Home and End move focus to the first and last tabs. This\n\texample uses\n\t<code>@latest</code>; pin a release in your application when you need a\n\trepeatable import.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"storybook": false,
+			"labels": {
+				"code": "Guarded registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<tabbed-interface>\n  <h2>Opening hours</h2>\n  <p>Tuesday through Sunday, 10am to 5pm.</p>\n  <h2>Getting here</h2>\n  <p>The museum is across from Central Station.</p>\n  <h2>Contact</h2>\n  <p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>",
+					"marked": "<mark>&lt;tabbed-interface&gt;</mark>\n  &lt;h2&gt;Opening hours&lt;/h2&gt;\n  &lt;p&gt;Tuesday through Sunday, 10am to 5pm.&lt;/p&gt;\n  &lt;h2&gt;Getting here&lt;/h2&gt;\n  &lt;p&gt;The museum is across from Central Station.&lt;/p&gt;\n  &lt;h2&gt;Contact&lt;/h2&gt;\n  &lt;p&gt;Ask at the front desk for help planning your visit.&lt;/p&gt;\n<mark>&lt;/tabbed-interface&gt;</mark>"
+				},
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineTabbedInterface } from 'https://unpkg.com/@aarongustafson/tabbed-interface@latest/define.js?module';\n\n  defineTabbedInterface();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineTabbedInterface } from 'https://unpkg.com/@aarongustafson/tabbed-interface@latest/define.js?module';\n\n  defineTabbedInterface();\n&lt;/script&gt;</mark>"
+				}
+			],
+			"html": "<tabbed-interface>\n\t<h2>Opening hours</h2>\n\t<p>Tuesday through Sunday, 10am to 5pm.</p>\n\t<h2>Getting here</h2>\n\t<p>The museum is across from Central Station.</p>\n\t<h2>Contact</h2>\n\t<p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

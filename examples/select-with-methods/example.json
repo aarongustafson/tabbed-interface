@@ -1,0 +1,25 @@
+{
+	"id": "select-with-methods",
+	"title": "Select a tab from another control",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Selection methods JavaScript",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "example.html",
+		"styles": ["styles.css"],
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "styles.css", "language": "css" },
+		{
+			"file": "behavior.js",
+			"language": "javascript",
+			"highlight": ["L12-L15", "L24-L29", "L35", "L46-L47"]
+		}
+	]
+}

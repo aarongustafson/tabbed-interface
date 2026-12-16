@@ -1,0 +1,16 @@
+{
+	"id": "link-to-sections",
+	"title": "Link to a section",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Section links HTML", "live": "Live example" },
+	"live": { "html": "example.html" },
+	"sources": [
+		{
+			"file": "example.html",
+			"language": "html",
+			"highlight": ["L2-L4", "L7", "L9", "L11"]
+		}
+	]
+}

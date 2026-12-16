@@ -1,0 +1,30 @@
+tabbed-interface.minimal::part(tablist) {
+	gap: 0;
+	margin: 0 0 -1px 0;
+}
+
+tabbed-interface.minimal::part(tab) {
+	background: Canvas;
+	color: CanvasText;
+	border: none;
+	border-radius: 0;
+	padding: 0.75em 1em;
+}
+
+tabbed-interface.minimal::part(tab):hover {
+	background: Canvas;
+	background: color-mix(in srgb, CanvasText 16%, Canvas);
+	color: CanvasText;
+}
+
+tabbed-interface.minimal::part(selected) {
+	background: Canvas;
+	color: CanvasText;
+	border-bottom: 2px solid CanvasText;
+}
+
+tabbed-interface.minimal::part(tabpanel) {
+	padding: 1.5em 0;
+	border: none;
+	border-top: 2px solid CanvasText;
+}

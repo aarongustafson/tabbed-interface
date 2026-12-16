@@ -791,8 +791,8 @@ for (const demo of ['index.html', 'esm.html', 'unpkg.html']) {
 				const live = await pair.locator(':scope > .demo').boundingBox();
 				expect(code).not.toBeNull();
 				expect(live).not.toBeNull();
-				const fullWidthFitExample = await pair.evaluate((element) =>
-					element.classList.contains('responsive-demo-pair'),
+				const fullWidthFitExample = await pair.evaluate(
+					(element) => element.closest('#rendered-fit') !== null,
 				);
 				if (width === 1400 && !fullWidthFitExample) {
 					expect(code.x + code.width).toBeLessThanOrEqual(live.x);

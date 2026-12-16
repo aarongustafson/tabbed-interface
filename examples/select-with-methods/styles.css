@@ -1,0 +1,24 @@
+#selection-controls:not([hidden]) {
+	display: flex;
+	gap: 0.5rem;
+	margin-block-start: 1rem;
+	flex-wrap: wrap;
+}
+
+#selection-controls button {
+	background: Canvas;
+	background: color-mix(in srgb, CanvasText 8%, Canvas);
+	color: CanvasText;
+	border: 1px solid CanvasText;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+	font-size: 0.9rem;
+	font-weight: bold;
+	cursor: pointer;
+	margin-block-start: 1rem;
+	margin-inline-end: 0.5rem;
+}
+
+#selection-controls button:active {
+	text-decoration: underline;
+}
