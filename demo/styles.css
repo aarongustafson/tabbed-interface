@@ -41,7 +41,7 @@ tabbed-interface {
 	margin-bottom: 1rem;
 }
 
-#selection-controls {
+#selection-controls:not([hidden]) {
 	display: flex;
 	gap: 0.5rem;
 	margin-block-start: 1rem;

@@ -112,3 +112,49 @@ test('staged CDN pages keep native sections when optional remote modules fail', 
 	}
 	expect(evidence).toEqual({ missing: [], errors: [] });
 });
+
+test('copied catalog controls respect hidden without the private demo shell', async ({
+	page,
+}) => {
+	const catalog = JSON.parse(
+		await readFile(
+			new URL('../../examples/catalog.json', import.meta.url),
+			'utf8',
+		),
+	);
+	const example = catalog.examples.find(
+		({ id }) => id === 'select-with-methods',
+	);
+	await page.route('**/standalone-methods-fixture', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Standalone selection controls</title><style>${catalog.styles}\n${example.styles}</style><body>${example.html}</body></html>`,
+		}),
+	);
+	await page.goto('/standalone-methods-fixture');
+	const controls = page.locator('#selection-controls');
+	await expect(controls).toBeHidden();
+	const cleanup = await page.evaluateHandle(async () => {
+		await import(new URL('/define.js', window.location.href).href);
+		const { mount } = await import(
+			new URL(
+				'/examples/select-with-methods/behavior.js',
+				window.location.href,
+			).href
+		);
+		return mount(document);
+	});
+	try {
+		await expect(controls).toBeVisible();
+		await controls
+			.getByRole('button', { name: 'Next', exact: true })
+			.click();
+		await expect(page.locator('#programmatic-output')).toContainText(
+			'Current tab: 1',
+		);
+		await cleanup.evaluate((dispose) => dispose());
+		await expect(controls).toBeHidden();
+	} finally {
+		await cleanup.dispose();
+	}
+});

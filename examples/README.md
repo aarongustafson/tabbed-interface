@@ -71,6 +71,10 @@ Export a function `mount(root)` that queries only inside that example and return
 a cleanup function for listeners, timers, and other resources. Document-level
 registration is separate from mounting. Displayed source is not executed.
 
+These behavior modules also accept `document`, as shown in the generated
+standalone samples. Style optional controls with `:not([hidden])` so their
+native hidden state works without the site’s shared demo shell.
+
 ## Declare public runtime files
 
 The index's `publicFiles` is an explicit package-root-relative allowlist for

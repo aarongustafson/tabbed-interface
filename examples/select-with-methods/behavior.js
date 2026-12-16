@@ -1,5 +1,5 @@
 export function mount(root) {
-	const registry = root.ownerDocument.defaultView.customElements;
+	const registry = (root.ownerDocument ?? root).defaultView.customElements;
 	let current = root;
 	let cleanup;
 	const initialize = () => {

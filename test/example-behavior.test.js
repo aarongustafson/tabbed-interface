@@ -94,6 +94,16 @@ it('changes presentation without replacing entered content and stops after dispo
 	expect(example.presentation).toBe('linear');
 });
 
+it.each([
+	['select-with-methods', '#selection-controls'],
+	['presentation-control', '#presentation-controls'],
+])('supports mount(document) in the copied %s sample', async (id, selector) => {
+	vi.spyOn(customElements, 'get').mockReturnValue(HTMLElement);
+	const { root, mount } = await fixture(id);
+	disposers.push(mount(document));
+	expect(root.querySelector(selector).hidden).toBe(false);
+});
+
 it('does not reveal or wire controls when definition completes after disposal', async () => {
 	vi.spyOn(customElements, 'get').mockReturnValue(undefined);
 	let define;
