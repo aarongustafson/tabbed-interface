@@ -118,7 +118,10 @@ it('packs the catalog and its behavior closure without shipping authoring inputs
 			},
 		),
 	);
-	const files = result[0].files.map(({ path }) => path);
+	const packages = Array.isArray(result) ? result : Object.values(result);
+	expect(packages).toHaveLength(1);
+	const [packed] = packages;
+	const files = packed.files.map(({ path }) => path);
 	const catalog = JSON.parse(await readFile('examples/catalog.json', 'utf8'));
 	expect(files).toContain('examples/catalog.json');
 	for (const example of catalog.examples.filter(
