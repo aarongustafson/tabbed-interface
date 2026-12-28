@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/tabbed-interface",
 		"tagName": "tabbed-interface",
 		"registrationExport": "./define.js",
-		"version": "3.3.0"
+		"version": "3.3.1"
 	},
 	"styles": "tabbed-interface {\n\toverflow-wrap: normal;\n}\n\n:is(#event-output, #programmatic-output) {\n\tpadding: 1em;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-radius: 4px;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.875rem;\n\tmargin-block-start: 1rem;\n\tborder: 1px solid ButtonBorder;\n}\n\n.status {\n\tdisplay: inline-block;\n\tpadding: 0.25rem 0.5rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-radius: 3px;\n\tfont-size: 0.875rem;\n\tfont-weight: bold;\n\tmargin-inline-start: 0.5rem;\n}\n\n/* The long-title fit demonstration needs the section's full width. */\n#rendered-fit .code-demo-pair {\n\tgrid-template-columns: minmax(0, 1fr);\n}\n\n:is(#esm-class-import, #unpkg-registration) tabbed-interface {\n\tdisplay: block;\n\tmax-width: 720px;\n}\n\n:is(#esm-class-import, #unpkg-registration) tabbed-interface::part(tablist) {\n\tdisplay: flex;\n\tgap: 0.5rem;\n\tmargin-bottom: 1rem;\n}\n",
 	"publicFiles": [
@@ -390,8 +390,8 @@
 				{
 					"file": "registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.0/tabbed-interface.js?bundle&target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.0/tabbed-interface.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.1/tabbed-interface.js?bundle&target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { TabbedInterfaceElement } from 'https://esm.sh/@aarongustafson/tabbed-interface@3.3.1/tabbed-interface.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('tabbed-interface')) {\n    customElements.define('tabbed-interface', TabbedInterfaceElement);\n  }\n&lt;/script&gt;</mark>"
 				}
 			],
 			"html": "<tabbed-interface>\n\t<h2>Opening hours</h2>\n\t<p>Tuesday through Sunday, 10am to 5pm.</p>\n\t<h2>Getting here</h2>\n\t<p>The museum is across from Central Station.</p>\n\t<h2>Contact</h2>\n\t<p>Ask at the front desk for help planning your visit.</p>\n</tabbed-interface>\n",
